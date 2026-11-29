@@ -174,9 +174,17 @@
     dustFilt.frequency.setTargetAtTime(1200 + S.p * 3000, t, 0.3);
   };
 
+  // the toggle and the prompt tell the truth: "Sound on" only while music is really playing; while the browser is
+  // still holding audio back, the toggle reads off and a prompt asks for the one click that starts it
+  let cta = null, ctaGone = false;
+  const label = () => {
+    const live = on && !!ctx && ctx.state === "running";
+    if (btn) { btn.classList.toggle("is-on", live); btn.setAttribute("aria-pressed", String(live)); btn.querySelector("span").textContent = live ? "Sound on" : "Sound off"; }
+    if (cta) cta.classList.toggle("is-on", wanted && !live && !ctaGone);
+  };
   const setOn = (v) => {
     on = v;
-    if (btn) { btn.classList.toggle("is-on", v); btn.setAttribute("aria-pressed", String(v)); btn.querySelector("span").textContent = v ? "Sound on" : "Sound off"; }
+    label();
     if (!ctx) return;
     if (v && ctx.state === "suspended") ctx.resume();
     master.gain.cancelScheduledValues(ctx.currentTime);
@@ -195,7 +203,7 @@
   // start: builds the audio engine if needed and asks the browser to run it. Whenever the engine goes from
   // not-running to running (now, or later on the visitor's first click / tap / key), the score is kicked off from the top.
   let wasRunning = false;
-  const onState = () => { const r = ctx.state === "running"; if (r && !wasRunning) kick(); wasRunning = r; if (r) unlisten(); };
+  const onState = () => { const r = ctx.state === "running"; if (r && !wasRunning) kick(); wasRunning = r; if (r) unlisten(); label(); };
   const start = () => {
     if (!ctx) { build(); ctx.addEventListener("statechange", onState); if (!driving) { driving = true; drive(); } }
     setOn(true);
@@ -213,7 +221,7 @@
   const GESTURES = ["pointerdown", "mousedown", "pointerup", "mouseup", "touchstart", "touchend", "click", "keydown", "keyup"];
   function unlisten() { GESTURES.forEach((g) => removeEventListener(g, first, true)); }
   function first(e) {
-    if (e.target && e.target.closest && e.target.closest("#soundBtn")) return; // the toggle handles itself
+    if (e.target && e.target.closest && e.target.closest("#soundBtn, .sound-cta")) return; // the toggle and the prompt handle themselves
     if (!wanted) { unlisten(); return; }
     try { start(); } catch (err) {}
   }
@@ -224,10 +232,18 @@
       if (wanted && !running()) { start(); return; }
       wanted = !on;
       wanted ? start() : setOn(false);
+      label();
     });
   }
+  // the prompt: shown once the site has loaded, for as long as the browser is holding the music back
+  cta = document.createElement("div"); cta.className = "sound-cta";
+  cta.innerHTML = `<button class="sound-cta__go" type="button"><span class="sound-cta__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Turn on sound for a better experience</button><button class="sound-cta__x" type="button" aria-label="Dismiss">\u00d7</button>`;
+  document.body.appendChild(cta);
+  cta.querySelector(".sound-cta__go").addEventListener("click", () => { wanted = true; try { start(); } catch (e) {} });
+  cta.querySelector(".sound-cta__x").addEventListener("click", (e) => { e.stopPropagation(); ctaGone = true; wanted = false; unlisten(); label(); });
   setOn(true);
-  try { start(); } catch (e) {} // ask straight away; if the browser says not yet, the first interaction starts it
+  try { start(); } catch (e) {} // ask straight away; if the browser says not yet, the prompt (or any click) starts it
+  label();
   document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
   // Safari restores pages from its back/forward cache with the audio engine paused: ask again when the page is shown
   addEventListener("pageshow", (e) => { if (e.persisted && wanted) { GESTURES.forEach((g) => addEventListener(g, first, true)); try { start(); } catch (err) {} } });

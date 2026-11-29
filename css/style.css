@@ -603,3 +603,18 @@ body:not(.is-loading) .rail { opacity: 1; }
 /* the landing: the dark fade behind the headline showed bands; a fine grain over the same area breaks them up */
 .poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(../assets/grain.png) 0 0 / 256px 256px; opacity: .1;
   -webkit-mask-image: radial-gradient(78% 70% at 0% 100%, #000, rgba(0, 0, 0, .85) 46%, transparent 100%); mask-image: radial-gradient(78% 70% at 0% 100%, #000, rgba(0, 0, 0, .85) 46%, transparent 100%); }
+
+/* ---------- "turn on sound" prompt: shown while the browser is holding the music back (js/sound.js) ---------- */
+.sound-cta { position: fixed; left: 50%; top: 74px; z-index: 60; display: flex; align-items: stretch; translate: -50% -14px; opacity: 0; visibility: hidden; pointer-events: none;
+  border-radius: 6px; overflow: hidden; background: var(--pink); color: #111110; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .7);
+  transition: opacity .5s var(--ease), translate .6s var(--ease), visibility 0s .5s; }
+body:not(.is-loading) .sound-cta.is-on { opacity: 1; visibility: visible; pointer-events: auto; translate: -50% 0; transition: opacity .5s var(--ease) .9s, translate .6s var(--ease) .9s, visibility 0s .9s; }
+.sound-cta button { border: 0; background: none; color: inherit; font: 500 14px/1 var(--f-text); cursor: pointer; }
+.sound-cta__go { display: inline-flex; align-items: center; gap: 11px; padding: 13px 12px 13px 16px; white-space: nowrap; }
+.sound-cta__x { padding: 0 13px 2px 11px; font-size: 18px !important; border-left: 1px solid rgba(17, 17, 16, .2) !important; opacity: .7; }
+.sound-cta button:hover, .sound-cta button:focus-visible { background: rgba(255, 255, 255, .28); opacity: 1; }
+.sound-cta__bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.sound-cta__bars i { width: 2px; height: 4px; background: currentColor; animation: eq .9s ease-in-out infinite alternate; }
+.sound-cta__bars i:nth-child(2) { animation-delay: -.3s; } .sound-cta__bars i:nth-child(3) { animation-delay: -.6s; } .sound-cta__bars i:nth-child(4) { animation-delay: -.15s; }
+@media (max-width: 560px) { .sound-cta { top: 66px; max-width: calc(100vw - 28px); } .sound-cta button { font-size: 13px; } .sound-cta__go { padding: 12px 10px 12px 13px; gap: 9px; } }
+@media (prefers-reduced-motion: reduce) { .sound-cta__bars i { animation: none; height: 9px; } }
