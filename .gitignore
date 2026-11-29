@@ -1,0 +1,4 @@
+.claude/
+_spec/
+.DS_Store
+node_modules/

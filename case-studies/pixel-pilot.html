@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Pilot · Kallol Deb</title>
+  <meta name="description" content="Case study: Pixel Pilot, an AI design review tool that compares the mock with the built UI, lists every difference with a fix, and lets the designer sign off. Conceived, designed and built by Kallol Deb at Swiggy." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/pp-hatton-medium-500.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/case.css" />
+  <link rel="stylesheet" href="css/pixel-pilot.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="hud__mark" href="../index.html">KD<sup>®</sup></a>
+    <a class="hud__back" href="../index.html#fuse"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Human × AI</span></a>
+    <div class="hud__where"><b>Pixel Pilot</b><i></i><span class="hud__chap" id="chap">Overview</span></div>
+    <span class="hud__file">AI file 03 / 03</span>
+    <i class="hud__prog" id="prog"></i>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-chap="Overview">
+      <div class="hero__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="strip hero__strip rv"><b>▲</b> AI file 03 — Design QA tool · Swiggy</div>
+        <h1 class="hero__title rv rv-d1">Pixel Pilot</h1>
+        <div class="hero__row">
+          <p class="hero__hook rv rv-d2">An AI design review that compares the mock with the build, so design and engineering <em style="font-style:normal;color:var(--pink)">stop going back and forth over pixels.</em></p>
+          <dl class="spec rv rv-d3">
+            <div><dt>Role</dt><dd>Design Manager. Conceived, designed and built the tool with Gen AI.</dd></div>
+            <div><dt>Product</dt><dd>Internal design QA tool for mobile</dd></div>
+            <div><dt>Users</dt><dd>Design and engineering teams at Swiggy</dd></div>
+            <div><dt>Status</dt><dd>Adopted across the org</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+    <div class="cover rv">
+      <figure class="fig">
+        <div class="pp pp-win" role="img" aria-label="Pixel Pilot comparing a design mock with the dev build of a bill screen. Two differences are marked, and the match score is 85 percent.">
+          <div class="pp-bar"><i></i><i></i><i></i><b>Pixel Pilot</b><span>Generate Bill Widget · retry</span></div>
+          <div class="pp-cover">
+            <div class="pp-compare">
+              <div class="pp-side"><span class="pp-k"><b>●</b> Design mock</span>
+                <div class="pp-screen">
+                  <div class="pp-top"><span class="pp-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="pp-sk"></span></div>
+                  <span class="pp-sk" style="width:58%"></span><span class="pp-sk" style="width:38%"></span>
+                  <div class="pp-field">₹<em></em><span class="pp-sk"></span></div>
+                  <span class="pp-sk" style="width:72%"></span><span class="pp-sk" style="width:50%"></span>
+                  <span class="pp-blk"></span><span class="pp-sk" style="width:64%"></span><span class="pp-sk" style="width:30%"></span>
+                  <span class="pp-cta"></span>
+                </div></div>
+              <div class="pp-side"><span class="pp-k"><b>●</b> Dev build</span>
+                <div class="pp-screen">
+                  <div class="pp-top"><span class="pp-back is-bare"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="pp-ring-mark" style="inset:-6px"></span><span class="pp-pin" style="right:-17px;top:-13px">1</span></span><span class="pp-sk"></span></div>
+                  <span class="pp-sk" style="width:58%"></span><span class="pp-sk" style="width:38%"></span>
+                  <div class="pp-field">₹<em class="is-gone"><span class="pp-ring-mark" style="inset:-5px -9px"></span><span class="pp-pin" style="left:9px;top:-22px">2</span></em><span class="pp-sk"></span></div>
+                  <span class="pp-sk" style="width:72%"></span><span class="pp-sk" style="width:50%"></span>
+                  <span class="pp-blk"></span><span class="pp-sk" style="width:64%"></span><span class="pp-sk" style="width:30%"></span>
+                  <span class="pp-cta"></span>
+                </div></div>
+            </div>
+            <div class="pp-inspect">
+              <div class="pp-inspect__head"><b>Full Inspection</b><span class="pp-k">2 disparities</span></div>
+              <div class="pp-score">
+                <div class="pp-dial"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15.9155"/><circle cx="20" cy="20" r="15.9155" pathLength="100"/></svg><b>85%</b></div>
+                <div class="pp-cats"><div><span>layout</span><i></i><span>1</span></div><div><span>alignment</span><i></i><span>1</span></div></div>
+              </div>
+              <p class="pp-sum">The implementation closely matches the design, but there are a few missing visual elements: the white circular background on the back button and the orange vertical separator in the input field.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 01</b> One real review. The screens are drawn as a schematic; the score, the two issues and the summary are Pixel Pilot's own output.</figcaption></figure>
+    </div>
+
+    <!-- ============ 01 · THE PROBLEM ============ -->
+    <section class="sec" data-chap="The problem">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§01</span> The problem</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">How design reviews <em>worked before</em></h2>
+          <div>
+            <p class="body rv">Every screen that ships goes through one check: does the build match the mock? A designer opened the build next to the Figma file, noted what looked off and sent the notes to engineering.</p>
+            <p class="body rv">Engineers fixed what they understood, and the designer checked again. Small gaps in spacing, type, colour and icons took several rounds, and each round cost both teams time.</p>
+          </div>
+        </div>
+        <ol class="pains" style="--n:3">
+          <li class="pain rv"><span class="pain__tag">Problem</span><span class="pain__n">01</span><h3>Feedback was subjective</h3><p>A note like "this looks off" points at a screen and not at a property. Engineers had to guess which value was wrong.</p></li>
+          <li class="pain rv rv-d1"><span class="pain__tag">Problem</span><span class="pain__n">02</span><h3>Notes still had to become code</h3><p>Even a precise note had to be translated into code by the engineer before anything changed.</p></li>
+          <li class="pain rv rv-d2"><span class="pain__tag">Problem</span><span class="pain__n">03</span><h3>No shared record</h3><p>There was no single place that showed what was found, what was fixed and what the designer had accepted.</p></li>
+        </ol>
+        <div class="pp-loops">
+          <div class="pp-loop rv"><b>Before</b>
+            <ol class="pp-chain"><li>Designer compares by eye</li><li>Writes notes</li><li>Engineer interprets</li><li>Fixes the build</li><li class="is-loop">Review again ↺</li></ol>
+            <p>This repeats until the designer is satisfied.</p></div>
+          <div class="pp-loop pp-loop--after rv"><b>With Pixel Pilot</b>
+            <ol class="pp-chain"><li>Upload the mock and the build</li><li>Pixel Pilot lists every difference</li><li>Engineer copies the fix</li><li>Designer signs off</li></ol>
+            <p>One analysis, with a fix attached to every issue.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · REQUIREMENTS ============ -->
+    <section class="sec" data-chap="Requirements">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§02</span> Requirements</p>
+        <h2 class="h2 rv">What the tool <em>needed to do</em></h2>
+        <p class="body rv">Before building it, I listed what designers and engineers would need from the tool to rely on it.</p>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>Specific findings</h3><p>Each finding should name the element, describe what is different and say how severe it is.</p></li>
+          <li class="rv"><span class="n">B</span><h3>A way to correct the AI</h3><p>The analysis will sometimes be wrong. Reviewers need to reject a finding easily, and the tool should keep a record of it.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Fixes engineers can use directly</h3><p>A finding should come with the change to make, so the engineer does not have to interpret it.</p></li>
+          <li class="rv"><span class="n">D</span><h3>A clear end to the review</h3><p>The designer signs off each screen, and both teams can see what has been signed off.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 · DESIGN GOALS ============ -->
+    <section class="sec" data-chap="Design goals">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§03</span> Design goals</p>
+        <h2 class="h2 rv">Three <em>design goals</em></h2>
+        <div class="calls" style="--n:3">
+          <article class="call rv"><span class="call__n"><b>01</b>Evidence</span><h3>Evidence over opinion</h3>
+            <p>Name the exact element and what differs, so the review is based on something both people can see.</p>
+            <dl><div><dt>Chose</dt><dd>A named element with a plain description</dd></div><div class="no"><dt>Over</dt><dd>General comments on a screenshot</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>02</b>Fixes</span><h3>A fix with every finding</h3>
+            <p>Every issue comes with a fix prompt that an engineer can paste into their workflow, so the designer's intent reaches the code unchanged.</p>
+            <dl><div><dt>Chose</dt><dd>A SwiftUI fix prompt for each issue</dd></div><div class="no"><dt>Over</dt><dd>A list of findings only</dd></div></dl></article>
+          <article class="call rv rv-d2"><span class="call__n"><b>03</b>Control</span><h3>The designer makes the final call</h3>
+            <p>The AI proposes findings. People accept or reject them, add comments and sign off. The tool does not close a review on its own.</p>
+            <dl><div><dt>Chose</dt><dd>Accept, reject and designer sign-off</dd></div><div class="no"><dt>Over</dt><dd>An automatic pass or fail</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE SOLUTION ============ -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04</span> The solution</p>
+        <h2 class="h2 rv">How <em>Pixel Pilot works</em></h2>
+        <div class="tiers" style="--n:4">
+          <div class="rv"><b>01 — ADD</b><h4>Add the mock and the build</h4><p>Import frames from Figma, or upload images and screen recordings. Screens are grouped into folders, with design mocks and dev builds on separate shelves.</p>
+            <div class="pp-chips"><span>Figma import</span><span>Images · 5 MB</span><span>Videos · 20 MB</span></div></div>
+          <div class="rv rv-d1"><b>02 — PAIR</b><h4>Pair them</h4><p>Match each design screen with its dev build to create a comparison pair. A project holds many pairs, so a whole flow is reviewed in one place.</p></div>
+          <div class="rv rv-d2"><b>03 — ANALYZE</b><h4>Analyze</h4><p>Pixel Pilot scores the match and lists each disparity with its component, severity and a description. A focus filter limits the check to one area.</p>
+            <div class="pp-chips"><span>Layout &amp; Spacing</span><span>Typography</span><span>Content &amp; Text</span><span>Colors &amp; Graphics</span></div></div>
+          <div class="rv rv-d3"><b>04 — FIX AND SIGN OFF</b><h4>Fix and sign off</h4><p>Engineers copy a SwiftUI fix prompt for one issue or for all issues. After the fix, the pair is analyzed again. The designer accepts or rejects each finding, adds comments and signs off the pair.</p></div>
+        </div>
+
+        <div class="two two--wl" style="margin-top:clamp(70px,10vh,110px)">
+          <h3 class="h3 h3--flush rv">Example: a review of <em>the Bill widget</em></h3>
+          <p class="body rv">This project has five screens and was reviewed with Pixel Pilot before sign-off. Scores range from 48% to 88%, and the project average is 70%. The first screen is open on the right with its two issues.</p>
+        </div>
+        <figure class="fig rv" style="margin-top:clamp(30px,4vh,44px)">
+          <div class="pp pp-win">
+            <div class="pp-tour">
+              <div>
+                <div class="pp-tour__head"><span class="pp-k">Compare</span><span class="avg">70% avg</span></div>
+                <div class="pp-pair is-on" style="--c:var(--pp-green);--v:85%"><span>retry<b>85%</b></span><i></i><small>Pending signoff</small></div>
+                <div class="pp-pair" style="--c:var(--pp-amber);--v:72%"><span>default<b>72%</b></span><i></i><small>Pending signoff</small></div>
+                <div class="pp-pair" style="--c:var(--pp-green);--v:88%"><span>taking longer<b>88%</b></span><i></i><small>Pending signoff</small></div>
+                <div class="pp-pair" style="--c:var(--pp-red);--v:57%"><span>pending<b>57%</b></span><i></i><small>Pending signoff</small></div>
+                <div class="pp-pair" style="--c:var(--pp-red);--v:48%"><span>generate<b>48%</b></span><i></i><small>Pending signoff</small></div>
+              </div>
+              <div>
+                <div class="pp-tour__head"><b>Disparities detected (2)</b><span class="pp-k">retry · 85%</span></div>
+                <div class="pp-issue">
+                  <div class="pp-issue__tags"><b>1</b><span class="pp-tag">UI Components</span><span class="pp-tag pp-tag--sev">Moderate</span></div>
+                  <h4>Back button</h4><p>The back button is missing the white circular background.</p>
+                  <p class="pp-fix"><b>FIX</b>Wrap the back arrow icon in a container with a white background and full border-radius.</p>
+                  <div class="pp-acts"><span class="pp-btn pp-btn--go">Copy Fix Prompt for SwiftUI</span><span>Was Pixel Pilot right?</span><span class="pp-btn">Accept</span><span class="pp-btn">Reject</span></div>
+                </div>
+                <div class="pp-issue">
+                  <div class="pp-issue__tags"><b>2</b><span class="pp-tag">UI Components</span><span class="pp-tag pp-tag--sev">Moderate</span></div>
+                  <h4>Bill amount input field</h4><p>The orange vertical separator line is missing between the Rupee symbol and the placeholder text.</p>
+                  <p class="pp-fix"><b>FIX</b>Add an orange vertical border or view element between the currency symbol and the text input area.</p>
+                  <div class="pp-acts"><span class="pp-btn pp-btn--go">Copy Fix Prompt for SwiftUI</span><span>Was Pixel Pilot right?</span><span class="pp-btn">Accept</span><span class="pp-btn">Reject</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Fig. 02</b> Both panels are redrawn from the live tool. The scores, issues and fixes are the real output for this project.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- the decisions, on paper -->
+    <section class="sec sec--paper" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.1</span> Design decisions</p>
+        <div class="two two--wl">
+          <h3 class="h3 h3--flush rv">Design decisions <em>and reasons</em></h3>
+          <p class="body rv">Six decisions about how reviewers look at a pair, read an issue and respond to the analysis.</p>
+        </div>
+        <ol class="pp-why">
+          <li class="rv"><span class="n">01</span><div><h3>Three views of the same pair</h3><p>Split, Slider and Overlay, plus Pan, Align, Zone and Comment tools.</p></div><p><b>Why</b>Different gaps show up in different views. Overlay shows drift, the slider shows subtle colour shifts, and split view suits content checks. Zone and Comment let a reviewer mark an exact region.</p></li>
+          <li class="rv"><span class="n">02</span><div><h3>Four focus filters</h3><p>Layout &amp; Spacing, Typography, Content &amp; Text, Colors &amp; Graphics.</p></div><p><b>Why</b>Reviewers usually check one kind of issue at a time. A designer checking type does not need to scroll past colour findings, and an engineer can fix by category.</p></li>
+          <li class="rv"><span class="n">03</span><div><h3>The same structure for every issue</h3><p>Component, category, severity, a plain description and a fix.</p></div><p><b>Why</b>A fixed structure is quick to scan and can be sorted by severity. The engineer can see what to change without asking.</p></li>
+          <li class="rv"><span class="n">04</span><div><h3>Fix prompts for one issue or all issues</h3><p>Copy a SwiftUI fix prompt per issue, or copy all issues at once.</p></div><p><b>Why</b>The slowest step was turning a note into code. A ready prompt removes that step and keeps the wording of the fix consistent.</p></li>
+          <li class="rv"><span class="n">05</span><div><h3>"Was Pixel Pilot right?"</h3><p>Accept or reject on every finding.</p></div><p><b>Why</b>The AI will sometimes be wrong. Accept and reject keep the reviewer in control and record where the analysis needs to improve.</p></li>
+          <li class="rv"><span class="n">06</span><div><h3>Sign-off, members and history</h3><p>A signed-off count per project, invited members, manual comments and a history of each analysis.</p></div><p><b>Why</b>A review needs a clear end and a record both teams can refer to. Manual comments let the designer add what the AI does not catch.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 05 · IMPACT ============ -->
+    <section class="sec" data-chap="Impact">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§05</span> Impact</p>
+        <h2 class="h2 rv">Adopted <em>across the org</em></h2>
+        <p class="body rv">Teams across Swiggy now use Pixel Pilot as part of how they review UI, well beyond the team that built it. Reviews end with a scored list of fixes, which reduces the back and forth and saves time for both design and engineering.</p>
+        <div class="stats" style="--n:3">
+          <div class="stat rv is-hot"><b data-count="3">3</b><span>Comparison views: split, slider and overlay</span></div>
+          <div class="stat rv rv-d1"><b data-count="4">4</b><span>Focus filters</span></div>
+          <div class="stat rv rv-d2"><b data-count="5">5</b><span>Screens in the example review, 70% average match</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · LEARNINGS ============ -->
+    <section class="sec" data-chap="Learnings">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§06</span> Learnings</p>
+        <h2 class="h2 rv">What I <em>learned</em></h2>
+        <div class="refl" style="--n:3">
+          <div class="rv"><b>01</b><h3>The fix matters more than the score</h3><p>The match percentage gets people's attention. The fix attached to each issue is what moves the work forward.</p></div>
+          <div class="rv rv-d1"><b>02</b><h3>People trust it when they can overrule it</h3><p>Accept and reject made teams more willing to rely on the analysis, because they could correct it in one tap.</p></div>
+          <div class="rv rv-d2"><b>03</b><h3>Sign-off is as important as the analysis</h3><p>Teams want to know that a screen is done. Sign-off and history gave them that.</p></div>
+        </div>
+        <h3 class="h3 rv" style="margin-top:clamp(60px,9vh,100px)">What comes <em>next</em></h3>
+        <ol class="timeline" style="margin-top:24px">
+          <li class="rv"><time>01</time><span>Run the comparison automatically on every new build screenshot.</span></li>
+          <li class="rv"><time>02</time><span>Use accept and reject verdicts to tune the analysis where it is wrong most often.</span></li>
+          <li class="rv"><time>03</time><span>Roll up scores by release and team, so quality is visible before a launch.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <a class="next" href="iconcraft.html">
+      <span class="next__k"><b>▲</b>Back to the start · AI file 01 / 03</span>
+      <span class="next__t">Iconcraft</span>
+      <span class="next__l">An icon studio that draws real, editable vectors.</span>
+    </a>
+    <footer class="foot"><span>Kallol Deb · Design Manager, Swiggy</span><a href="../index.html#fuse">↑ Back to Human × AI</a><span>Pixel Pilot · Internal tool at Swiggy</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

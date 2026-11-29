@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sustane · Kallol Deb</title>
+  <meta name="description" content="Case study: Sustane, a native iOS nutrition and health app that knows Indian food and turns Apple Health data into three health scores. Live on the App Store. Designed and built by Kallol Deb with Claude." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/pp-hatton-medium-500.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/case.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="hud__mark" href="../index.html">KD<sup>®</sup></a>
+    <a class="hud__back" href="../index.html#work"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Selected work</span></a>
+    <div class="hud__where"><b>Sustane</b><i></i><span class="hud__chap" id="chap">Overview</span></div>
+    <span class="hud__file">Selected work 03 / 04</span>
+    <i class="hud__prog" id="prog"></i>
+  </header>
+
+  <main>
+    <section class="hero" data-chap="Overview">
+      <div class="hero__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="strip hero__strip rv"><b>▲</b> Selected work 03 — iPhone · Live on the App Store</div>
+        <h1 class="hero__title rv rv-d1">Sustane</h1>
+        <div class="hero__row">
+          <p class="hero__hook rv rv-d2">A nutrition and health app that knows <em style="font-style:normal;color:var(--pink)">Indian food and your body's numbers,</em> and tells you what to do about both.</p>
+          <dl class="spec rv rv-d3">
+            <div><dt>Role</dt><dd>Product, design and build. Solo, with Claude.</dd></div>
+            <div><dt>Built with</dt><dd>SwiftUI, Supabase, Gemini, HealthKit, StoreKit 2</dd></div>
+            <div><dt>Timeline</dt><dd>Rebuilt 13 Oct – 15 Nov 2026 · 142 commits</dd></div>
+            <div><dt>Status</dt><dd>2.0 approved 23 Oct · now on 2.1.2</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <div class="cover rv">
+      <figure class="fig"><img class="strip-img" src="assets/sustane/onboarding-strip.jpg" alt="Five Sustane welcome screens: spot health risks early, know where you stand every day, log meals in seconds, recipes that fit your health, a plan built around you" />
+        <figcaption><b>Fig. 01</b> The welcome screens tell the whole story in five frames</figcaption></figure>
+    </div>
+
+    <!-- ============ 01 · THE PROBLEM ============ -->
+    <section class="sec" data-chap="The problem">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§01</span> The problem</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">Nutrition apps don't speak <em>katori, roti and dal.</em></h2>
+          <div>
+            <p class="body rv">For Indian adults who eat ghar ka khana and want to lose fat or stay healthy, calorie counting is a chore. The big apps were built around Western portions and packaged foods. Logging a plate of dal, rice and two chapatis means guessing grams that nobody weighs.</p>
+            <p class="body rv">Meanwhile, the phone already knows a lot about your body: sleep, heart rate, HRV and steps. Nobody tells you what it means, or whether you're drifting towards diabetes or heart disease.</p>
+          </div>
+        </div>
+        <ol class="pains" style="--n:3">
+          <li class="pain rv"><span class="pain__tag">Food</span><span class="pain__n">01</span><h3>The wrong food, in the wrong units</h3><p>Western databases, measured in grams and cups. Home-cooked Indian meals are measured in katoris, pieces and glasses.</p></li>
+          <li class="pain rv rv-d1"><span class="pain__tag">Effort</span><span class="pain__n">02</span><h3>Logging is a chore</h3><p>Search, pick, weigh, repeat for every meal. Most people stop within a week, long before it does any good.</p></li>
+          <li class="pain rv rv-d2"><span class="pain__tag">Meaning</span><span class="pain__n">03</span><h3>Data without a verdict</h3><p>Health data sits in charts nobody reads. What people want to know is simpler: am I okay, and what should I eat?</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 · WHY IT'S HARD ============ -->
+    <section class="sec" data-chap="Why it's hard">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§02</span> Why it's hard</p>
+        <h2 class="h2 rv">Health is the one place <em>an AI can't guess.</em></h2>
+        <p class="body rv">An app that talks about blood sugar and heart risk has to be right, careful and private, while still feeling effortless to use every day.</p>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>The numbers must be exact</h3><p>A language model can describe a plate, but it can't be trusted with arithmetic. A 200-calorie error a day undoes a whole plan.</p></li>
+          <li class="rv"><span class="n">B</span><h3>Indian food data barely exists</h3><p>Home recipes vary by region and family. There's no single clean source for dishes served by the katori.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Wellness, never diagnosis</h3><p>Scores about the heart and metabolism have to inform without frightening, and must never read as medical advice.</p></li>
+          <li class="rv"><span class="n">D</span><h3>Some users are on medication</h3><p>A fat-loss plan for someone on insulin can be dangerous if it cuts carbs too hard. Safety has to be built into the plan maths itself.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE APPROACH ============ -->
+    <section class="sec" data-chap="The approach">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§03</span> The approach</p>
+        <h2 class="h2 rv">The AI understands. <em>The maths decides.</em></h2>
+        <div class="calls" style="--n:2">
+          <article class="call rv"><span class="call__n"><b>01</b>Food data</span><h3>An Indian-first food database.</h3>
+            <p>616 curated Indian dishes per household serving, around 600 Indian branded products, the IFCT 2017 tables and USDA, with Open Food Facts for anything scanned. A katori of dal tadka is a real entry, not a guess.</p>
+            <dl><div><dt>Chose</dt><dd>Curated dishes in household measures</dd></div><div class="no"><dt>Over</dt><dd>A generic global database</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>02</b>Accuracy</span><h3>The model reads. The server counts.</h3>
+            <p>Gemini identifies foods and portions from a photo or a typed line. The nutrition totals are always worked out on the server, never taken from the model. "Plan my day" resizes portions until the day lands within 3% of calories and 5 g of protein.</p>
+            <dl><div><dt>Chose</dt><dd>AI for understanding, code for numbers</dd></div><div class="no"><dt>Over</dt><dd>Trusting the model's arithmetic</dd></div></dl></article>
+          <article class="call rv"><span class="call__n"><b>03</b>Meaning</span><h3>Three scores, not fifty charts.</h3>
+            <p>Recovery every morning, plus Cardio and Metabolic every week, each built from Apple Health against your own normal. Each score shows what moved it. They're labelled wellness estimates, and use calm colours with no alarming reds or ambers.</p>
+            <dl><div><dt>Chose</dt><dd>Three scores you can act on</dd></div><div class="no"><dt>Over</dt><dd>A dashboard of raw metrics</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>04</b>Programs</span><h3>Plans with sources and safety rails.</h3>
+            <p>Eight programs, from fat loss and muscle gain to blood-sugar balance and liver health. They're built week by week from your BMR and TDEE, and each one has rules backed by published sources. On insulin or a sulfonylurea, carbs never drop below 130 g.</p>
+            <dl><div><dt>Chose</dt><dd>Evidence-based plans with safety floors</dd></div><div class="no"><dt>Over</dt><dd>One-size calorie targets</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE SOLUTION ============ -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04</span> The solution</p>
+        <h2 class="h2 rv">Know where you stand. <em>Eat for it.</em></h2>
+        <div class="flow flow--phone">
+          <div class="flow__stage"><div class="flow__screens">
+            <div class="phone"><img src="assets/sustane/01-home.jpg" alt="Today: Recovery 73, Metabolic 74, Cardio 75, the Lose fat program and calories left" /></div>
+            <div class="phone"><img src="assets/sustane/03-diary.jpg" alt="Diary: poha, masala chai, chapati and dal tadka by the katori" loading="lazy" /></div>
+            <div class="phone"><img src="assets/sustane/04-ai-chef.jpg" alt="AI chef: what would you like to eat?" loading="lazy" /></div>
+            <div class="phone"><img src="assets/sustane/08-ai-recipe.jpg" alt="Sprouted moong and paneer chaat, with ingredients in grams" loading="lazy" /></div>
+            <div class="phone"><img src="assets/sustane/06-program.jpg" alt="Lose fat program: BMR, TDEE and macros" loading="lazy" /></div>
+            <div class="phone"><img src="assets/sustane/07-health-check.jpg" alt="Your health check: some things need your attention" loading="lazy" /></div>
+          </div></div>
+          <div class="flow__steps">
+            <div class="step"><div class="phone step__shot"><img src="assets/sustane/01-home.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">01</span> Today</p><h3>Three rings and one instruction.</h3><p>Recovery, Metabolic and Cardio sit on top with a plain line like "Recovery 73: train as planned". Below them: your program day, calories left, macros and today's tasks.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/sustane/03-diary.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">02</span> Log a meal</p><h3>Snap it, scan it, or just say it.</h3><p>Type "2 chapati, dal tadka and rice", take a photo, or scan a barcode. Portions come back in katoris and pieces, with calories and macros worked out, plus a Nutri-Score and a food score for every entry.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/sustane/04-ai-chef.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">03</span> AI chef</p><h3>"Diabetes-friendly snack."</h3><p>Ask for anything that fits your goal. The chef proposes a recipe, and the server builds the ingredient list in grams and computes the totals.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/sustane/08-ai-recipe.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">04</span> Recipe</p><h3>Real food, real numbers.</h3><p>Edit the ingredients and the numbers update. One tap logs a serving to breakfast. Recipes share as a link with a proper WhatsApp preview, or as a PDF.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/sustane/06-program.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">05</span> Program</p><h3>A plan built around you.</h3><p>Your dates, BMR, daily burn and average target, laid out week by week. Fat loss tapers and finishes with a maintenance week, so the result holds. Daily tasks cover steps, stairs and no-equipment exercises.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/sustane/07-health-check.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">06</span> Health check</p><h3>"Some things need your attention."</h3><p>Blood pressure a little high, triglycerides high, waist size a little high. Each item is explained in a sentence, with what to do about it and the reassurance that each one responds to food, movement and sleep.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the scores -->
+    <section class="sec sec--paper" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.1</span> The scores</p>
+        <div class="two two--mid">
+          <div>
+            <h3 class="h3 h3--flush rv">Your body has a score. <em>It should be fair.</em></h3>
+            <p class="body rv">Recovery is calculated every morning from your Apple Watch night: HRV 30%, sleep quality 25%, resting heart rate 20%, then duration, deep and REM sleep, and breathing. Each one is compared with your own 30-day normal, and ceilings cap the score after a bad night.</p>
+            <p class="body rv">Cardio and Metabolic are worked out every Sunday in the background, from seven days of Health data plus a short check-in every four weeks, and lab results if you have them. The screen shows what moved each score, but never the formula.</p>
+          </div>
+          <div class="phones" style="--n:3">
+            <div class="phone rv"><img src="assets/sustane/11-recovery-score.jpg" alt="Recovery score 73: recovering well, train as planned" loading="lazy" /></div>
+            <div class="phone rv rv-d1"><img src="assets/sustane/02-scores.jpg" alt="Recovery score calendar for October" loading="lazy" /></div>
+            <div class="phone rv rv-d2"><img src="assets/sustane/10-home-scores.jpg" alt="Today with a steps nudge" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the weekly report: good week, bad week -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.2</span> The Sunday report</p>
+        <div class="two two--mid">
+          <div class="phones" style="--n:2;max-width:560px">
+            <div class="phone rv"><img src="assets/sustane/week-up-report.jpg" alt="Weekly report: +21 points, what a week" loading="lazy" /></div>
+            <div class="phone rv rv-d1"><img src="assets/sustane/week-down-report.jpg" alt="Weekly report: −16 points, a tougher week, and that's okay" loading="lazy" /></div>
+          </div>
+          <div>
+            <h3 class="h3 h3--flush rv">Designed for the good week <em>and the bad one.</em></h3>
+            <p class="body rv">Every Sunday a full-screen report shows how your scores moved and why. A good week gets "What a week. You're on a roll." A bad week gets "A tougher week, and that's okay. Weeks like this are where good habits get built." Both end with one next step, and a button to ask the coach about the week.</p>
+            <p class="body rv">The tone is the product. People come back after a bad week only if the app doesn't make them feel worse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- habit + everywhere -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.3</span> Around the app</p>
+        <div class="calls" style="--n:3;margin-top:0">
+          <article class="call rv"><span class="call__n"><b>A</b>Widgets</span><h3>Log without opening.</h3><p>"Log a meal", a Water widget that adds a glass right from the Home Screen, and a Weight widget that nudges by 0.1 kg.</p></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>B</b>AI coach</span><h3>A coach on your own data.</h3><p>It answers using your logs and scores, drafts actions you confirm, and won't give medical advice. A separate reviewer checks every question and every draft, and blocks the reply if anything is unclear.</p></article>
+          <article class="call rv rv-d2"><span class="call__n"><b>C</b>Habits</span><h3>Momentum and medals.</h3><p>Streaks, weekly quests, and bronze-to-platinum challenge medals with confetti, plus smart nudges that don't nag.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · DESIGN SYSTEM ============ -->
+    <section class="sec" data-chap="Design system">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§05</span> Design system</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">Dark only. <em>One accent.</em> A colour for every nutrient.</h2>
+          <div>
+            <p class="body rv">SustaneKit is a Swift package of about 30 components, including rings, rolling-digit numbers and score dials. Glass cards with a lit rim sit on a floodlit olive canvas. SF Pro comes in three weights, with Big Shoulders for numbers only.</p>
+            <p class="body rv">Every tap gets a press-scale and a haptic. It's accessible by default, with Dynamic Type and Reduce Motion respected at around 150 call sites.</p>
+          </div>
+        </div>
+        <div class="palette rv" style="--n:6">
+          <div class="chipc" style="--c:#0d0e0d"><i></i><b>Canvas</b><span>#0D0E0D</span></div>
+          <div class="chipc" style="--c:#cff53a"><i></i><b>Accent</b><span>#CFF53A</span></div>
+          <div class="chipc" style="--c:#d1fd0a"><i></i><b>Protein</b><span>#D1FD0A</span></div>
+          <div class="chipc" style="--c:#6cc9ff"><i></i><b>Carbs</b><span>#6CC9FF</span></div>
+          <div class="chipc" style="--c:#ffb547"><i></i><b>Fat</b><span>#FFB547</span></div>
+          <div class="chipc" style="--c:#b79cff"><i></i><b>Fibre</b><span>#B79CFF</span></div>
+        </div>
+        <figure class="fig rv" style="margin-top:clamp(50px,7vh,80px)"><div class="phones" style="--n:5;max-width:none">
+          <div class="frame" style="aspect-ratio:1320/2868"><img src="assets/sustane/mk-01-health-check.jpg" alt="Spot health risks early" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1320/2868"><img src="assets/sustane/mk-03-recovery.jpg" alt="Watch your scores climb" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1320/2868"><img src="assets/sustane/mk-04-log-meals.jpg" alt="Log meals in seconds" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1320/2868"><img src="assets/sustane/mk-05-ai-chef.jpg" alt="Ask the AI chef" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1320/2868"><img src="assets/sustane/mk-08-program.jpg" alt="A plan built around you" loading="lazy" /></div>
+        </div><figcaption><b>Fig. 02</b> App Store frames, designed alongside the product</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ 06 · TRUST AND PRIVACY ============ -->
+    <section class="sec" data-chap="Trust and privacy">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§06</span> Trust and privacy</p>
+        <h2 class="h2 rv">Health data, <em>handled like health data.</em></h2>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>The AI key never ships</h3><p>Every AI call runs through one server function, with per-user daily limits and a cost log. The app ships only a publishable key.</p></li>
+          <li class="rv"><span class="n">B</span><h3>Photos analysed once, never stored</h3><p>The optional body-fat estimate from a torso photo is analysed once and discarded. The screen says so.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Every row locked to its owner</h3><p>Row-level security on every table, versioned medical consent, and Sign in with Apple that never asks for a name.</p></li>
+          <li class="rv"><span class="n">D</span><h3>You choose what Health shares</h3><p>Apple Health can be switched off entirely, or reading by reading. Scores are always called wellness estimates, never a diagnosis.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 07 · OUTCOME ============ -->
+    <section class="sec" data-chap="Outcome">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§07</span> Outcome</p>
+        <h2 class="h2 rv">From a legacy app to the App Store <em>in ten days.</em></h2>
+        <p class="body rv">Sustane existed before as a Firebase app with 250 Swift files. I rebuilt it from scratch with Claude: a new SwiftUI app, its own design system package, a Supabase backend, a website and two admin dashboards. Version 2.0 was approved on the App Store ten days after the first commit.</p>
+        <div class="stats" style="--n:4">
+          <div class="stat rv is-hot"><b data-count="616">616</b><span>Curated Indian dishes, per household serving</span></div>
+          <div class="stat rv rv-d1"><b data-count="8">8</b><span>Evidence-based programs</span></div>
+          <div class="stat rv rv-d2"><b data-count="3">3</b><span>Health scores from Apple Health</span></div>
+          <div class="stat rv rv-d3"><b data-count="142">142</b><span>Commits in five weeks</span></div>
+        </div>
+        <ol class="timeline">
+          <li class="rv"><time>13 Oct</time><span><strong>The rebuild begins:</strong> the SwiftUI app, the SustaneKit design system and the Supabase backend.</span></li>
+          <li class="rv"><time>14 Oct</time><span><strong>Version 2.0.0 on TestFlight,</strong> with the Indian food database and widgets.</span></li>
+          <li class="rv"><time>15 Oct</time><span>The <strong>AI coach</strong> with its safety reviewer, habits, and Plan my day.</span></li>
+          <li class="rv"><time>18–20 Oct</time><span><strong>Pro and the free trial,</strong> the weekly report, programs v2, share links and dashboards.</span></li>
+          <li class="rv"><time>23 Oct</time><span><strong>2.0.0 approved on the App Store.</strong></span></li>
+          <li class="rv"><time>25–26 Oct</time><span>Recovery made identical to <strong>Omni Coach's</strong> readiness, and program journeys.</span></li>
+          <li class="rv"><time>15 Nov</time><span><strong>2.1.2</strong>, after App Review fixes.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 08 · REFLECTIONS ============ -->
+    <section class="sec" data-chap="Reflections">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§08</span> Reflections</p>
+        <h2 class="h2 rv">What I'd keep <em>for every health product.</em></h2>
+        <div class="refl" style="--n:3">
+          <div class="rv"><b>01</b><h3>Let AI read. Let code count.</h3><p>The model is brilliant at "what is on this plate". The numbers have to come from data and maths, every time.</p></div>
+          <div class="rv rv-d1"><b>02</b><h3>Local beats global.</h3><p>Katoris, chapatis and ICMR guidance turned a generic tracker into something an Indian family can actually use.</p></div>
+          <div class="rv rv-d2"><b>03</b><h3>A rebuild can be faster than a patch.</h3><p>Starting over with a design system and clear rules got to the App Store faster than fixing the old app would have.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="omni-coach.html">
+      <span class="next__k"><b>▲</b>Next · Selected work 04 / 04</span>
+      <span class="next__t">Omni Coach</span>
+      <span class="next__l">A training app that adapts to how your body is doing today.</span>
+    </a>
+    <footer class="foot"><span>Kallol Deb · Design Manager, Swiggy</span><a href="../index.html#work">↑ Back to Selected work</a><span>Sustane · 2026</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat Wrapped · Kallol Deb</title>
+  <meta name="description" content="Case study: Chat Wrapped turns an exported WhatsApp chat into twelve Wrapped-style story slides, analysed entirely on the phone. Designed and built by Kallol Deb." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/pp-hatton-medium-500.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/case.css" />
+  <style>
+    /* the slides: story-sized cards in a horizontal reel */
+    .reel { display: flex; gap: clamp(12px, 1.4vw, 20px); overflow-x: auto; padding: 6px var(--mx) 26px; scrollbar-width: none; cursor: grab; scroll-snap-type: x proximity; scroll-padding-inline: var(--mx); }
+    .reel::-webkit-scrollbar { display: none; }
+    .reel.is-drag { cursor: grabbing; scroll-snap-type: none; }
+    .reel figure { flex: 0 0 auto; width: clamp(200px, 19vw, 300px); margin: 0; scroll-snap-align: start; }
+    .reel img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
+    .reel figcaption { margin-top: 12px; font: 400 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--steel); }
+    .reel figcaption b { color: var(--signal); font-weight: 400; margin-right: .6em; }
+    .story { border-radius: 8px; overflow: hidden; }
+    .story img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="hud__mark" href="../index.html" data-cursor="Home">KD<sup>®</sup></a>
+    <a class="hud__back" href="../index.html#fuse"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Human × AI</span></a>
+    <div class="hud__where"><b>Chat Wrapped</b><i></i><span class="hud__chap" id="chap">Overview</span></div>
+    <span class="hud__file">AI file 04 / 05</span>
+    <i class="hud__prog" id="prog"></i>
+  </header>
+
+  <main>
+    <section class="hero" data-chap="Overview">
+      <div class="hero__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="strip hero__strip rv"><b>▲</b> AI file 04 — Consumer app</div>
+        <h1 class="hero__title rv rv-d1">Chat Wrapped</h1>
+        <div class="hero__row">
+          <p class="hero__hook rv rv-d2">It turns an exported WhatsApp chat into twelve story slides, <em style="font-style:normal;color:var(--pink)">without the chat ever leaving your phone.</em></p>
+          <dl class="spec rv rv-d3">
+            <div><dt>Role</dt><dd>Product, design and build. Solo.</dd></div>
+            <div><dt>Built with</dt><dd>Vanilla JS, Gemini, Razorpay, Vercel</dd></div>
+            <div><dt>Timeline</dt><dd>Oct 2026, timed for Wrapped season</dd></div>
+            <div><dt>Model</dt><dd>3 slides free · ₹49 to unlock all</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+    <div class="cover rv">
+      <div class="phones" style="--n:5;max-width:1180px">
+        <div class="story"><img src="assets/chat-wrapped/slide-01.jpg" alt="Slide: Aarav and Diya sent 9,504 messages" /></div>
+        <div class="story"><img src="assets/chat-wrapped/slide-03.jpg" alt="Slide: 67% of chats are started by Aarav" /></div>
+        <div class="story"><img src="assets/chat-wrapped/slide-05.jpg" alt="Slide: your chat peaks at 11 PM" /></div>
+        <div class="story"><img src="assets/chat-wrapped/slide-10.jpg" alt="Slide: red flag report" /></div>
+        <div class="story"><img src="assets/chat-wrapped/slide-12.jpg" alt="Slide: the 2026 Wrapped summary" /></div>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:20px">Shown with the app's fictional demo chat</p>
+    </div>
+
+    <!-- ============ 01 · THE PROBLEM ============ -->
+    <section class="sec" data-chap="The problem">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§01</span> The problem</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">The most personal data on your phone <em>has no Wrapped.</em></h2>
+          <div>
+            <p class="body rv">Every December, Spotify Wrapped turns a year of listening into stories people can't stop sharing. But the relationships people actually obsess over live in their chats. Who texts first? Who ghosts? Who says sorry more?</p>
+            <p class="body rv">There's no answer except scrolling. And a chat is the last thing anyone should upload to a stranger's server.</p>
+          </div>
+        </div>
+        <ol class="pains" style="--n:3">
+          <li class="pain rv"><span class="pain__tag">Curiosity</span><span class="pain__n">01</span><h3>Fun questions, no answers</h3><p>Reply speed, night-owl hours, the emoji signature. Everyone has a theory and nobody has the numbers.</p></li>
+          <li class="pain rv rv-d1"><span class="pain__tag">Trust</span><span class="pain__n">02</span><h3>Too private to upload</h3><p>A chat holds a relationship's whole history. Any tool that sends it to a server loses before it starts.</p></li>
+          <li class="pain rv rv-d2"><span class="pain__tag">Data</span><span class="pain__n">03</span><h3>Exports are a mess</h3><p>Android and iPhone export differently: day-first or month-first dates, 12- or 24-hour time, messages split across lines.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 · WHY IT'S HARD ============ -->
+    <section class="sec" data-chap="Why it's hard">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§02</span> Why it's hard</p>
+        <h2 class="h2 rv">It has to be <em>safe, funny and shareable,</em> all at once.</h2>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>Trust comes before fun</h3><p>The promise has to be simple enough to believe at a glance: your chat is analysed on your device and never uploaded.</p></li>
+          <li class="rv"><span class="n">B</span><h3>The share is the product</h3><p>Every slide has to work as an Instagram story on its own, at 1080 × 1920, and carry the way back to the site.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Funny without being cruel</h3><p>A roast about two real people can go wrong fast. Looks, religion, caste, gender, bodies and anything sexual are off limits.</p></li>
+          <li class="rv"><span class="n">D</span><h3>Pay at the peak of curiosity</h3><p>Ask too early and people leave. Ask too late and they've already seen the best part.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE APPROACH ============ -->
+    <section class="sec" data-chap="The approach">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§03</span> The approach</p>
+        <h2 class="h2 rv">Private by architecture, <em>not by policy.</em></h2>
+        <div class="calls" style="--n:2">
+          <article class="call rv"><span class="call__n"><b>01</b>Privacy</span><h3>Parse it on the phone.</h3>
+            <p>The parser and every statistic run in the browser. The paid AI roast only receives anonymised numbers, with the people sent as {A} and {B}. Their names are filled back in on the device.</p>
+            <dl><div><dt>Chose</dt><dd>On-device analysis, anonymised AI</dd></div><div class="no"><dt>Over</dt><dd>Uploading chats to a server</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>02</b>Paywall</span><h3>Three free, then the good part.</h3>
+            <p>The free slides answer the opening questions: how much you talk, who talks more and who texts first. The lock card then lists exactly what's next: reply speed, night owls, the love-o-meter, the red flag report and the AI roast.</p>
+            <dl><div><dt>Price</dt><dd>₹49 for a chat between two · ₹99 for groups</dd></div></dl></article>
+          <article class="call rv"><span class="call__n"><b>03</b>Growth</span><h3>Every slide is an ad.</h3>
+            <p>The site's address sits on every slide. The summary slide ends with "Get yours in 10 seconds", so each share brings the next user.</p>
+            <dl><div><dt>Chose</dt><dd>Distribution built into the output</dd></div><div class="no"><dt>Over</dt><dd>Paying for reach</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>04</b>Security</span><h3>Right-size the lock.</h3>
+            <p>The slide unlock runs on the phone. Someone with developer tools could peek, and at ₹49 that's fine. The AI roast, which costs real money, is gated on the server with a signed token.</p>
+            <dl><div><dt>Chose</dt><dd>Protect what costs money</dd></div><div class="no"><dt>Over</dt><dd>Accounts and DRM for a ₹49 product</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE SOLUTION ============ -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04</span> The solution</p>
+        <h2 class="h2 rv">Export. Drop. <em>Twelve slides in ten seconds.</em></h2>
+        <div class="two two--mid" style="margin-top:clamp(40px,6vh,64px)">
+          <figure class="fig rv"><div class="frame" data-zoom><img src="assets/chat-wrapped/landing.jpg" alt="Landing: Your WhatsApp chat, wrapped. Upload box, demo link and the privacy promise" loading="lazy" /></div><figcaption><b>Fig. 01</b> One box, a demo chat, and the promise right under it</figcaption></figure>
+          <div>
+            <p class="body rv"><strong>Export the chat without media, and drop it in.</strong> The landing page walks through the export for Android and iPhone, and a demo chat lets anyone try it before trusting it with their own.</p>
+            <p class="body rv">The parser handles both platforms, every date and time format, multi-line messages and system lines, and covers it with tests. Then twelve slides build themselves.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec--tight" data-chap="The solution" style="padding-top:0">
+      <div class="reel" id="reel">
+        <figure><img src="assets/chat-wrapped/slide-01.jpg" alt="Intro: 9,504 messages" loading="lazy" /><figcaption><b>01</b>Intro</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-02.jpg" alt="Who talks more" loading="lazy" /><figcaption><b>02</b>Who talks more</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-03.jpg" alt="Who texts first" loading="lazy" /><figcaption><b>03</b>Who texts first</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/locked.jpg" alt="The lock card: unlock all for ₹49" loading="lazy" /><figcaption><b>— </b>The lock card</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-04.jpg" alt="Reply speed" loading="lazy" /><figcaption><b>04</b>Reply speed</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-05.jpg" alt="Night owls" loading="lazy" /><figcaption><b>05</b>Night owls</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-06.jpg" alt="Emoji signature" loading="lazy" /><figcaption><b>06</b>Emoji signature</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-07.jpg" alt="Your vocabulary" loading="lazy" /><figcaption><b>07</b>Vocabulary</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-08.jpg" alt="Love-o-meter" loading="lazy" /><figcaption><b>08</b>Love-o-meter</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-09.jpg" alt="Streaks and silences" loading="lazy" /><figcaption><b>09</b>Streaks</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-10.jpg" alt="Red flag report" loading="lazy" /><figcaption><b>10</b>Red flag report</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-11.jpg" alt="The roast" loading="lazy" /><figcaption><b>11</b>The roast</figcaption></figure>
+        <figure><img src="assets/chat-wrapped/slide-12.jpg" alt="Summary" loading="lazy" /><figcaption><b>12</b>Summary</figcaption></figure>
+      </div>
+      <div class="wrap"><p class="hint" style="margin-top:6px">Drag to explore · Fictional demo chat</p></div>
+    </section>
+    <section class="sec sec--paper sec--tight" data-chap="The solution">
+      <div class="wrap two two--mid">
+        <div>
+          <p class="label rv"><b>▲</b><span class="n">§04.1</span> The red flag report</p>
+          <h3 class="h3 h3--flush rv">Scored, <em>not guessed.</em></h3>
+          <p class="body rv">Each person starts at 8 and gains points for slow replies, dry texts ("ok", "hmm"), never texting first, 2 AM messages, deleted messages and bursts. The score is clamped between 3% and 97% and labelled green, beige, orange or red. It's a joke built on real arithmetic, which is why it lands.</p>
+        </div>
+        <div class="phones" style="--n:2;max-width:520px">
+          <div class="story rv"><img src="assets/chat-wrapped/slide-10.jpg" alt="Red flag report slide" loading="lazy" /></div>
+          <div class="story rv rv-d1"><img src="assets/chat-wrapped/slide-11.jpg" alt="Roast slide" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · OUTCOME ============ -->
+    <section class="sec" data-chap="Outcome">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§05</span> Outcome</p>
+        <h2 class="h2 rv">A launch-ready product, <em>timed for December.</em></h2>
+        <p class="body rv">The launch plan is built into the product: Reels made from the demo chat that lead with the red flag and reply-speed slides, seeding in college groups, and a push from mid-November while Wrapped is everywhere. Going live takes about an hour and a ₹800 domain.</p>
+        <div class="stats" style="--n:4">
+          <div class="stat rv is-hot"><b data-count="12">12</b><span>Story slides per chat</span></div>
+          <div class="stat rv rv-d1"><b data-count="0">0</b><span>Messages uploaded to a server</span></div>
+          <div class="stat rv rv-d2"><b>₹49</b><span>To unlock all · ₹99 for groups</span></div>
+          <div class="stat rv rv-d3"><b>10<small>sec</small></b><span>From file to slides</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · REFLECTIONS ============ -->
+    <section class="sec" data-chap="Reflections">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§06</span> Reflections</p>
+        <h2 class="h2 rv">Small product, <em>real design problems.</em></h2>
+        <div class="refl" style="--n:3">
+          <div class="rv"><b>01</b><h3>Privacy is a feature you can show.</h3><p>"We can't read it even if we wanted to" does more for conversion than any slide design.</p></div>
+          <div class="rv rv-d1"><b>02</b><h3>Design the share, not the screen.</h3><p>The real interface is the Instagram story someone else sees. Every slide was designed for that viewer.</p></div>
+          <div class="rv rv-d2"><b>03</b><h3>Match the security to the stakes.</h3><p>Protect what costs money, and keep everything else frictionless.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="shubh-invites.html" data-cursor="Next">
+      <span class="next__k"><b>▲</b>Next · AI file 05 / 05</span>
+      <span class="next__t">Shubh Invites</span>
+      <span class="next__l">Wedding invites for every function, ready in five minutes.</span>
+    </a>
+    <footer class="foot"><span>Kallol Deb · Design Manager, Swiggy</span><a href="../index.html#fuse">↑ Back to Human × AI</a><span>Chat Wrapped · 2026</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/case.js"></script>
+  <script>
+    // drag the slide reel sideways
+    (() => { const r = document.getElementById("reel"); if (!r) return; let down = false, x0 = 0, s0 = 0;
+      r.addEventListener("pointerdown", (e) => { down = true; x0 = e.clientX; s0 = r.scrollLeft; r.classList.add("is-drag"); r.setPointerCapture(e.pointerId); });
+      r.addEventListener("pointermove", (e) => { if (down) r.scrollLeft = s0 - (e.clientX - x0); });
+      const up = () => { down = false; r.classList.remove("is-drag"); }; r.addEventListener("pointerup", up); r.addEventListener("pointercancel", up);
+      r.dataset.cursor = "Drag"; })();
+  </script>
+</body>
+</html>

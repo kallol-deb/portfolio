@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omni Coach · Kallol Deb</title>
+  <meta name="description" content="Case study: Omni Coach, a native iOS training app with an Apple Watch app and widgets. It adapts each day's plan to how your body is doing. Designed and built by Kallol Deb with Claude." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/pp-hatton-medium-500.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/case.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="hud__mark" href="../index.html">KD<sup>®</sup></a>
+    <a class="hud__back" href="../index.html#work"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Selected work</span></a>
+    <div class="hud__where"><b>Omni Coach</b><i></i><span class="hud__chap" id="chap">Overview</span></div>
+    <span class="hud__file">Selected work 04 / 04</span>
+    <i class="hud__prog" id="prog"></i>
+  </header>
+
+  <main>
+    <section class="hero" data-chap="Overview">
+      <div class="hero__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="strip hero__strip rv"><b>▲</b> Selected work 04 — iPhone, Apple Watch, widgets</div>
+        <h1 class="hero__title is-long rv rv-d1">Omni Coach</h1>
+        <div class="hero__row">
+          <p class="hero__hook rv rv-d2">A training app with a coach in your pocket. Every morning, <em style="font-style:normal;color:var(--pink)">today's plan adapts to how your body is actually doing.</em></p>
+          <dl class="spec rv rv-d3">
+            <div><dt>Role</dt><dd>Product, design and build. Solo, with Claude.</dd></div>
+            <div><dt>Built with</dt><dd>SwiftUI, watchOS, WidgetKit, Supabase, Gemini</dd></div>
+            <div><dt>Timeline</dt><dd>2 Oct – 3 Nov 2026 · 53 commits</dd></div>
+            <div><dt>Status</dt><dd>Version 1.0 built, through App Review fixes</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <div class="cover rv">
+      <div class="phones" style="--n:5;max-width:1240px">
+        <div class="phone"><img src="assets/omni-coach/today.jpg" alt="Today: readiness 89, strain 9.4, and today's lower body session" /></div>
+        <div class="phone"><img src="assets/omni-coach/ease-off.jpg" alt="Tracker: readiness 55 suggests easing off, with Keep the plan or Use suggestion" /></div>
+        <div class="phone"><img src="assets/omni-coach/coach-chat.jpg" alt="AI coach drafting a finisher, with Apply or Not now" /></div>
+        <div class="phone"><img src="assets/omni-coach/weekly.jpg" alt="Weekly report: 7 of 7 days kept" /></div>
+        <div class="phone"><img src="assets/omni-coach/level.jpg" alt="Level up: momentum 72, You're strong" /></div>
+      </div>
+    </div>
+
+    <!-- ============ 01 · THE PROBLEM ============ -->
+    <section class="sec" data-chap="The problem">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§01</span> The problem</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">Generic plans ignore how you slept, what you ate and <em>where it hurts.</em></h2>
+          <div>
+            <p class="body rv">Most training apps hand you a plan and then never listen. They don't know you slept four hours, that your knee is grumbling, or that you missed two days. So the plan breaks the moment real life happens, and most people quietly give up.</p>
+            <p class="body rv">Serious athletes patch it together with spreadsheets, a watch app and a chat with a friend who lifts. Beginners just don't have a plan they can trust.</p>
+          </div>
+        </div>
+        <ol class="pains" style="--n:3">
+          <li class="pain rv"><span class="pain__tag">Static</span><span class="pain__n">01</span><h3>The plan doesn't listen</h3><p>A program written in January knows nothing about last night's sleep. A hard day lands on a bad day, and you either push through or skip it.</p></li>
+          <li class="pain rv rv-d1"><span class="pain__tag">Scattered</span><span class="pain__n">02</span><h3>Five tools for one habit</h3><p>A spreadsheet for the program, a watch app for heart rate, notes for weights, and a chat for advice. Nothing talks to anything else.</p></li>
+          <li class="pain rv rv-d2"><span class="pain__tag">Guilt</span><span class="pain__n">03</span><h3>Built for people who never stop</h3><p>Streaks reset to zero and apps shame you for missing a day. It's made for the fit, and it loses anyone who has started and stopped before.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 · WHO IT'S FOR ============ -->
+    <section class="sec" data-chap="Who it's for">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§02</span> Who it's for, and why it's hard</p>
+        <h2 class="h2 rv">One app for the Hyrox athlete <em>and the beginner.</em></h2>
+        <p class="body rv">Lifters, runners and hybrid athletes want structure and progression. Beginners want a plan they can trust. People training around a niggle want to keep moving safely. All of them want honesty, with no bro-science and no shaming.</p>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>Adapt without chaos</h3><p>If the plan rewrites itself every day, it stops being a program. It has to flex today while the weeks still progress.</p></li>
+          <li class="rv"><span class="n">B</span><h3>An AI that can't overstep</h3><p>A coach that edits your training needs grounding in your real data, a hard line on medical advice, and no way to change anything without you.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Many surfaces, one truth</h3><p>You start on the phone, log on the watch and glance at a widget. All of them have to agree on the same workout, every second.</p></li>
+          <li class="rv"><span class="n">D</span><h3>Motivation without guilt</h3><p>Habit loops work, but resets to zero and nagging notifications push people away. Rest has to count as progress.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE APPROACH ============ -->
+    <section class="sec" data-chap="The approach">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§03</span> The approach</p>
+        <h2 class="h2 rv">Suggest, don't overwrite. <em>Draft, don't decide.</em></h2>
+        <div class="calls" style="--n:2">
+          <article class="call rv"><span class="call__n"><b>01</b>Adaptation</span><h3>Readiness suggests. You choose.</h3>
+            <p>Each morning, today's session is checked against your readiness. If you're under-recovered, the app proposes a lighter version, shown change by change. One tap keeps the plan, one tap uses the suggestion, and the program itself never changes.</p>
+            <dl><div><dt>Chose</dt><dd>A suggestion for today, with the plan kept intact</dd></div><div class="no"><dt>Over</dt><dd>Silently rewriting the program</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>02</b>AI coach</span><h3>The coach drafts. You apply.</h3>
+            <p>The coach sees your profile, today's session, your program and your last 20 sessions, and it's told never to invent logs or numbers. Its changes come back as a draft card. Nothing happens until you tap Apply.</p>
+            <dl><div><dt>Chose</dt><dd>Structured, grounded drafts behind an Apply button</dd></div><div class="no"><dt>Over</dt><dd>A chatbot that edits your plan by itself</dd></div></dl></article>
+          <article class="call rv"><span class="call__n"><b>03</b>Surfaces</span><h3>One coordinator for every screen.</h3>
+            <p>The app, the widget, the Live Activity, Siri and the Watch all send commands to one workout coordinator. Start on your wrist and the phone already knows; log on the phone and the Live Activity updates.</p>
+            <dl><div><dt>Chose</dt><dd>One source of truth for the live workout</dd></div><div class="no"><dt>Over</dt><dd>Each surface keeping its own state</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>04</b>Habit</span><h3>Momentum, not a streak to lose.</h3>
+            <p>A 0–100 momentum score climbs from Cold to On fire. Recovery days count, and freezes protect a missed day. Notifications have a strict budget: the morning scores plus one other a day, and no more than three others a week.</p>
+            <dl><div><dt>Chose</dt><dd>Progress that survives a bad week</dd></div><div class="no"><dt>Over</dt><dd>A streak that resets to zero</dd></div></dl></article>
+        </div>
+        <h3 class="h3 rv">How readiness <em>changes today's session.</em></h3>
+        <div class="tiers" style="--n:4">
+          <div class="rv"><b>70+</b><h4>Train as planned</h4><p>A good day to push. The session runs exactly as written.</p></div>
+          <div class="rv rv-d1"><b>50–69</b><h4>Ease off</h4><p>One set fewer and RPE down one. "Keep the session, take the edge off it."</p></div>
+          <div class="rv rv-d2"><b>35–49</b><h4>Go light</h4><p>Half the sets and loads 15% lighter. You still show up.</p></div>
+          <div class="rv rv-d3"><b>&lt; 35</b><h4>Recovery day</h4><p>Mobility and easy cardio instead. Recovery still counts toward momentum.</p></div>
+        </div>
+        <p class="hint rv" style="margin-top:16px">Readiness is built from HRV, sleep quality, resting heart rate, sleep duration, deep and REM sleep, and breathing, each measured against your own 30-day normal.</p>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE SOLUTION ============ -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04</span> The solution</p>
+        <h2 class="h2 rv">A coach that's there <em>every morning.</em></h2>
+        <div class="flow flow--phone">
+          <div class="flow__stage"><div class="flow__screens">
+            <div class="phone"><img src="assets/omni-coach/today.jpg" alt="Today: readiness and strain gauges, insight card, program card" /></div>
+            <div class="phone"><img src="assets/omni-coach/ease-off.jpg" alt="Readiness 55: ease off today, with suggested changes" loading="lazy" /></div>
+            <div class="phone"><img src="assets/omni-coach/recovery-day.jpg" alt="Readiness 14: recovery day suggested" loading="lazy" /></div>
+            <div class="phone"><img src="assets/omni-coach/coach-chat.jpg" alt="AI coach chat drafting a conditioning finisher" loading="lazy" /></div>
+            <div class="phone"><img src="assets/omni-coach/builder.jpg" alt="Program builder: warm-up, strength and hypertrophy blocks" loading="lazy" /></div>
+            <div class="phone"><img src="assets/omni-coach/weekly.jpg" alt="Weekly report: a strong week, every day counted" loading="lazy" /></div>
+          </div></div>
+          <div class="flow__steps">
+            <div class="step"><div class="phone step__shot"><img src="assets/omni-coach/today.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">01</span> Today</p><h3>Two numbers to start the day.</h3><p>Readiness says how recovered you are, and strain shows how much your body has done today, on a 0–21 scale. A plain-English insight tells you what they mean, and your session is right below.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/omni-coach/ease-off.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">02</span> Tracker</p><h3>"Your body isn't fully recovered."</h3><p>On an off day the session shows exactly what would change, line by line: 3×10 becomes 2×10, and the conditioning gets shorter. Keep the plan or use the suggestion. Your call, every time.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/omni-coach/recovery-day.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">03</span> Recovery</p><h3>Some days the best workout is rest.</h3><p>When readiness is very low, strength and conditioning are swapped for mobility and easy cardio. You still open the app, you still log, and your momentum still counts it.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/omni-coach/coach-chat.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">04</span> The coach</p><h3>Ask anything. Approve everything.</h3><p>"Add a 10-minute finisher." The coach drafts it as a change you can see, then waits for Apply or Not now. It can apply to today or to every matching day ahead. It lives on every tab as a floating orb.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/omni-coach/builder.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">05</span> Programs</p><h3>A real program that progresses.</h3><p>Pick Strength, Hyrox, Marathon, Hybrid or Custom, and the Program Architect lays out the phases: Foundation to Realization for lifting, Base to Taper for endurance. A library of 246 movements, with circuits, AMRAP and EMOM built in.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/omni-coach/weekly.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">06</span> Weekly report</p><h3>Your best move, and what's next.</h3><p>Every week ends with days kept, momentum, readiness and strain changes, up to three focuses for next week, and one tap to ask the coach about your week.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- specialist builders -->
+    <section class="sec sec--paper" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.1</span> Two builders for the hard cases</p>
+        <div class="two two--mid">
+          <div>
+            <h3 class="h3 h3--flush rv">An Ironman plan from <em>eight weeks of your own data.</em></h3>
+            <p class="body rv">A nine-step setup for a full Ironman or a 70.3 reads eight weeks of swim, bike and run from Apple Health. It builds a phased plan (Base, Build, Peak, Taper) with weekly hours, your training zones and a predicted finish time, plus a race-day dashboard.</p>
+            <h3 class="h3 rv">Rehab that knows <em>when to send you to a doctor.</em></h3>
+            <p class="body rv">Pick one of 10 body areas, pass a red-flag screen, and do guided self-tests. You get a ranked assessment, a route (rehab, doctor first, doctor now or emergency), a doctor-ready PDF, and a phased add-on program: Settle, Rebuild, Strength, Return. It's guidance, never a diagnosis.</p>
+          </div>
+          <div class="phones" style="--n:3">
+            <div class="phone rv"><img src="assets/omni-coach/ironman-plan.jpg" alt="Ironman plan review: 25 weeks, weekly hours, predicted finish 14:02" loading="lazy" /></div>
+            <div class="phone rv rv-d1"><img src="assets/omni-coach/rehab-test.jpg" alt="Rehab self-test" loading="lazy" /></div>
+            <div class="phone rv rv-d2"><img src="assets/omni-coach/rehab-report.jpg" alt="Rehab assessment report: consultation, then rehab" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- everywhere -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.2</span> Wrist, Home Screen, Lock Screen</p>
+        <h3 class="h3 h3--flush rv">Train from your wrist. <em>Glance at your day.</em></h3>
+        <div class="two two--mid" style="margin-top:clamp(30px,4vh,50px)">
+          <div>
+            <p class="body rv">The Apple Watch app runs a real workout session mirrored to the iPhone, with live heart rate, zones and calories. It logs against the plan on your phone, and circuit timers sync both ways.</p>
+            <p class="body rv">Widgets have two actions only: Start and Log. Calories and steps sit on the Home and Lock Screens, and a Live Activity follows the workout. Every surface talks to the same coordinator, so they never disagree.</p>
+          </div>
+          <div class="grid-2">
+            <figure class="fig rv"><div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-03-watch.jpg" alt="Train from your wrist: two Apple Watch screens" loading="lazy" /></div></figure>
+            <figure class="fig rv rv-d1"><div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-09-widgets.jpg" alt="Your day at a glance: widgets" loading="lazy" /></div></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- habit -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.3</span> The habit layer</p>
+        <div class="two two--mid">
+          <div class="phones" style="--n:3">
+            <div class="phone rv"><img src="assets/omni-coach/level.jpg" alt="Momentum 72, level up" loading="lazy" /></div>
+            <div class="phone rv rv-d1"><img src="assets/omni-coach/medal.jpg" alt="10k Steps Week gold medal" loading="lazy" /></div>
+            <div class="phone rv rv-d2"><img src="assets/omni-coach/progress.jpg" alt="My progress: calories, steps, heart rate zones" loading="lazy" /></div>
+          </div>
+          <div>
+            <h3 class="h3 h3--flush rv">Celebrate the habit. <em>Forgive the bad week.</em></h3>
+            <p class="body rv">Momentum runs from Cold through Warming up, Building and Strong to On fire. Weekly quests, four shared challenges and "beat your ghost" keep it fresh. A 32-medal ladder runs from starter wins to Unbroken 100, Year One and The 1%.</p>
+            <p class="body rv">Even the bad-week copy is kind: "You opened Omni and checked in. That's where every good week starts."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · DESIGN SYSTEM ============ -->
+    <section class="sec" data-chap="Design system">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§05</span> Design system</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">Charcoal, olive, <em>one lime accent.</em></h2>
+          <p class="body rv">Frosted glass cards with a lit rim that turns lime at the foot, on full-bleed photography. SF Pro in only three weights. Text on lime is always dark, and confirmations are centred alerts. The same language carries from phone to watch to widget.</p>
+        </div>
+        <div class="palette rv" style="--n:5">
+          <div class="chipc" style="--c:#0d0e0d"><i></i><b>Charcoal</b><span>Canvas</span></div>
+          <div class="chipc" style="--c:#2b3021"><i></i><b>Olive</b><span>Floodlit light</span></div>
+          <div class="chipc" style="--c:#cff53a"><i></i><b>Lime</b><span>The one accent</span></div>
+          <div class="chipc" style="--c:rgba(255,255,255,.08)"><i></i><b>Glass</b><span>Cards, lit rim</span></div>
+          <div class="chipc" style="--c:#f2f2ee"><i></i><b>Paper</b><span>Type</span></div>
+        </div>
+        <figure class="fig rv" style="margin-top:clamp(50px,7vh,80px)"><div class="phones" style="--n:5;max-width:none">
+          <div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-01-race.jpg" alt="Your next Hyrox, Marathon or Ironman" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-02-any-workout.jpg" alt="Any goal, any workout" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-04-coach.jpg" alt="Your coach, always on" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-06-readiness.jpg" alt="Know when to push" loading="lazy" /></div>
+          <div class="frame" style="aspect-ratio:1179/2556"><img src="assets/omni-coach/mk-07-momentum.jpg" alt="Momentum" loading="lazy" /></div>
+        </div><figcaption><b>Fig. 01</b> App Store frames, designed alongside the product</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ 06 · TRUST AND SAFETY ============ -->
+    <section class="sec" data-chap="Trust and safety">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§06</span> Trust and safety</p>
+        <h2 class="h2 rv">A coach, <em>not a doctor.</em></h2>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>Two layers on every question</h3><p>A separate gate checks each message first, treating it as data, never instructions, and only then does the coach answer under a locked system prompt.</p></li>
+          <li class="rv"><span class="n">B</span><h3>Hard medical lines</h3><p>Chest pain, fainting and signs of an eating disorder are escalated. Performance drugs, extreme diets and medication dosing are off limits. Every chat carries "It isn't medical advice."</p></li>
+          <li class="rv"><span class="n">C</span><h3>Consent before the first workout</h3><p>A versioned medical consent screen comes before anything else, and rehab is always framed as guidance with a doctor-ready report.</p></li>
+          <li class="rv"><span class="n">D</span><h3>Predictable cost</h3><p>The coach runs on the cheapest capable model first, with fallbacks and a time budget, and a daily message cap keeps costs predictable. The AI key lives only on the server.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 07 · OUTCOME ============ -->
+    <section class="sec" data-chap="Outcome">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§07</span> Outcome</p>
+        <h2 class="h2 rv">A native iPhone, Watch and widget app <em>in one month.</em></h2>
+        <p class="body rv">Built with Claude from a one-screen prototype into three native targets that share a backend and a web app. Two owner dashboards change content and artwork without an app release. Readiness uses the exact formula as Sustane's recovery score, so the two apps agree about your body.</p>
+        <div class="stats" style="--n:4">
+          <div class="stat rv is-hot"><b data-count="246">246</b><span>Movements in the exercise library</span></div>
+          <div class="stat rv rv-d1"><b data-count="32">32</b><span>Medals in the habit ladder</span></div>
+          <div class="stat rv rv-d2"><b data-count="3">3</b><span>Native targets: iPhone, Watch, widgets</span></div>
+          <div class="stat rv rv-d3"><b data-count="53">53</b><span>Commits in a month</span></div>
+        </div>
+        <ol class="timeline">
+          <li class="rv"><time>Apr 2026</time><span>A one-screen prototype, <strong>Workout Planner</strong>, with an offline rule-based coach.</span></li>
+          <li class="rv"><time>4 Oct</time><span><strong>The native app</strong>, with widgets, a Live Activity and the Apple Watch app.</span></li>
+          <li class="rv"><time>6–9 Oct</time><span>The <strong>habit layer</strong>, then strain, programs and the macrocycle.</span></li>
+          <li class="rv"><time>19–20 Oct</time><span><strong>Version 1.0</strong> build, medical consent, Omni Pro and the paywall.</span></li>
+          <li class="rv"><time>23–26 Oct</time><span><strong>Injury rehab</strong>, the Ironman builder, and readiness-suggested sessions.</span></li>
+          <li class="rv"><time>28 Oct – 3 Nov</time><span><strong>App Review</strong> fixes.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 08 · REFLECTIONS ============ -->
+    <section class="sec" data-chap="Reflections">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§08</span> Reflections</p>
+        <h2 class="h2 rv">What building a coach <em>taught me.</em></h2>
+        <div class="refl" style="--n:3">
+          <div class="rv"><b>01</b><h3>Adaptive doesn't mean automatic.</h3><p>People trust a plan that bends when they agree to it. A suggestion with one tap to accept beats an app that decides for them.</p></div>
+          <div class="rv rv-d1"><b>02</b><h3>The AI is the easy part.</h3><p>The real work was the guardrails: grounding, a topic gate, drafts behind Apply, and a cost budget. That's what makes it safe to ship.</p></div>
+          <div class="rv rv-d2"><b>03</b><h3>Design for the person who quit last time.</h3><p>Forgiving momentum, rest that counts and a strict notification budget are design decisions, not marketing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="iconcraft.html">
+      <span class="next__k"><b>▲</b>From Human × AI</span>
+      <span class="next__t">Iconcraft</span>
+      <span class="next__l">An icon studio that draws real, editable vectors.</span>
+    </a>
+    <footer class="foot"><span>Kallol Deb · Design Manager, Swiggy</span><a href="../index.html#work">↑ Back to Selected work</a><span>Omni Coach · 2026</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

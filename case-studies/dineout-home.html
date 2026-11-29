@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dineout Redesign · Kallol Deb</title>
+  <meta name="description" content="Case study: redesigning the Swiggy Dineout storefront for easy decision making, need-state-led discovery, monetisation that scales and a great user experience. Led by Kallol Deb." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/pp-hatton-medium-500.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/case.css" />
+  <style>
+    /* ---- this page only ---- */
+    /* wide Figma boards: scroll sideways inside the frame */
+    .board { position: relative; margin: 0; border: 1px solid var(--rule); border-radius: var(--rad); background: #1b1b1a; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #4a4a47 transparent; }
+    .board img { display: block; height: clamp(300px, 46vh, 520px); width: auto; max-width: none; }
+    .board--low img { height: clamp(240px, 36vh, 400px); }
+
+    /* the jobs: one line per module, the diner's job beside the business's */
+    .jobs { list-style: none; margin: clamp(36px, 5vh, 56px) 0 0; padding: 0; border-top: 1px solid rgba(17, 17, 16, .16); }
+    .jobs li { display: grid; grid-template-columns: 44px minmax(0, .8fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: clamp(14px, 2vw, 32px); padding: 20px 0; border-bottom: 1px solid rgba(17, 17, 16, .16); align-items: baseline; }
+    .jobs .n { font: 400 11px var(--f-mono); letter-spacing: .12em; color: var(--signal); }
+    .jobs h3 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.5vw, 25px); line-height: 1.1; }
+    .jobs p { margin: 0; font-size: 15px; line-height: 1.5; }
+    .jobs p b { display: block; margin-bottom: 5px; font: 400 10px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; opacity: .55; }
+    .jobs p.biz { opacity: .78; }
+
+    /* the paid surfaces */
+    .ledger { margin: clamp(36px, 5vh, 56px) 0 0; border: 1px solid var(--rule); border-radius: var(--rad); overflow: hidden; }
+    .ledger > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 32px); padding: 17px clamp(16px, 1.8vw, 26px); border-top: 1px solid var(--rule); align-items: baseline; font-size: 15px; line-height: 1.45; color: var(--paper-2); }
+    .ledger > div:first-child { border-top: 0; background: var(--bg-2); font: 400 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--steel); }
+    .ledger b { font-family: var(--f-display); font-weight: 500; font-size: clamp(17px, 1.3vw, 21px); color: var(--paper); }
+    .ledger i { font-style: normal; color: var(--pink); }
+
+    /* light and dark, scrolling together */
+    .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 36px); max-width: 620px; margin: 0 auto; }
+    .duo figure { margin: 0; }
+    .duo .phone { overflow: hidden; }
+    .duo__scroll { width: 100%; height: 100%; overflow-y: auto; border-radius: 28px; scrollbar-width: none; overscroll-behavior: contain; }
+    .duo__scroll::-webkit-scrollbar { display: none; }
+    .duo__scroll img { display: block; width: 100%; height: auto; border-radius: 0; object-fit: fill; }
+    .duo figcaption { margin-top: 14px; text-align: center; font: 400 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--steel); }
+    .duo__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .duo__tabs button { padding: 9px 14px; border: 1px solid var(--rule); border-radius: var(--rad-s); background: none; color: var(--paper-2); font: 400 10.5px var(--f-mono); text-transform: uppercase; letter-spacing: .12em; cursor: pointer; transition: color .25s ease, border-color .25s ease, background .25s ease; }
+    .duo__tabs button:hover { color: var(--paper); border-color: var(--steel); }
+    .duo__tabs button.is-on { background: var(--pink); border-color: var(--pink); color: #111110; }
+
+    @media (max-width: 860px) {
+      .jobs li { grid-template-columns: 34px minmax(0, 1fr); }
+      .jobs p { grid-column: 2; }
+      .ledger > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .ledger > div:first-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="hud__mark" href="../index.html">KD<sup>®</sup></a>
+    <a class="hud__back" href="../index.html#work"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Selected work</span></a>
+    <div class="hud__where"><b>Dineout Redesign</b><i></i><span class="hud__chap" id="chap">Overview</span></div>
+    <span class="hud__file">Selected work 02 / 04</span>
+    <i class="hud__prog" id="prog"></i>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-chap="Overview">
+      <div class="hero__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="strip hero__strip rv"><b>▲</b> Selected work 02 — Swiggy Dineout · Mobile app</div>
+        <h1 class="hero__title is-long rv rv-d1" style="font-size:clamp(34px,7.3vw,148px)">Dineout Redesign</h1>
+        <div class="hero__row">
+          <p class="hero__hook rv rv-d2">Redesigning the whole Dineout storefront experience, creating the ideal intersection of <em style="font-style:normal;color:var(--pink)">design, product, tech and business.</em></p>
+          <dl class="spec rv rv-d3">
+            <div><dt>Role</dt><dd>Design Manager. Led the team and designed parts of it hands-on.</dd></div>
+            <div><dt>Product</dt><dd>Swiggy Dineout, iOS and Android</dd></div>
+            <div><dt>Scope</dt><dd>14 modules across 2 milestones</dd></div>
+            <div><dt>Themes</dt><dd>Light and dark</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+    <div class="cover rv">
+      <figure class="fig"><div class="phones" style="--n:5;max-width:none">
+        <div class="phone"><img src="assets/dineout-home/light-1-top.jpg" alt="The Dineout homepage in light: a campaign masthead, offer tiles and Your activity" /></div>
+        <div class="phone"><img src="assets/dineout-home/dark-2-top.jpg" alt="Dark: What's your preference, deals of the week and popular chains" loading="lazy" /></div>
+        <div class="phone"><img src="assets/dineout-home/light-3-top.jpg" alt="Light: top curations in your city and the 2X DineCash collection" loading="lazy" /></div>
+        <div class="phone"><img src="assets/dineout-home/dark-4-top.jpg" alt="Dark: culinary experiences and the Luxe entry point" loading="lazy" /></div>
+        <div class="phone"><img src="assets/dineout-home/light-5-top.jpg" alt="Light: the restaurant feed with cashback tags and a pinned bill bar" loading="lazy" /></div>
+      </div>
+        <figcaption><b>Fig. 01</b> The redesigned homepage from top to bottom, in light and dark</figcaption></figure>
+    </div>
+
+    <!-- ============ 01 · THE PROBLEM ============ -->
+    <section class="sec" data-chap="The problem">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§01</span> The problem</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">What the redesign <em>had to solve</em></h2>
+          <div>
+            <p class="body rv">The homepage is Dineout's storefront. Diners use it to decide where to eat, brands pay to be visible on it, and restaurants depend on it to be discovered.</p>
+            <p class="body rv">We redesigned it around four goals.</p>
+          </div>
+        </div>
+        <ol class="pains" style="--n:4">
+          <li class="pain rv"><span class="pain__tag">Goal</span><span class="pain__n">01</span><h3>Easy decision making</h3><p>Most diners open Dineout without a restaurant in mind. The storefront should help them shortlist and book quickly, without scrolling through a long list.</p></li>
+          <li class="pain rv rv-d1"><span class="pain__tag">Goal</span><span class="pain__n">02</span><h3>A storefront built from need states</h3><p>People come with a need: a quick lunch, a date, a deal, a celebration. We designed each section of the storefront starting from one of these needs.</p></li>
+          <li class="pain rv rv-d2"><span class="pain__tag">Goal</span><span class="pain__n">03</span><h3>Business, growth and monetisation</h3><p>The storefront has to support campaigns, brand placements and loyalty. The structure also has to scale to new partners and formats in the future without another redesign.</p></li>
+          <li class="pain rv rv-d3"><span class="pain__tag">Goal</span><span class="pain__n">04</span><h3>Great user experience</h3><p>All of this has to come together in a page that is clear, quick to scan and enjoyable to use, in both light and dark mode.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 · CONSTRAINTS ============ -->
+    <section class="sec" data-chap="Constraints">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§02</span> Constraints</p>
+        <h2 class="h2 rv">The constraints <em>we designed within</em></h2>
+        <p class="body rv">Four constraints shaped most of the design decisions.</p>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>14 modules on one page</h3><p>Masthead, DineCash strip, booking card, activity, spotlight, popular spots and cuisines, a stacked sponsored card, collections, 2X DineCash, Scenes, Luxe and the mood widget. Each one needed a clear purpose and a place in the order.</p></li>
+          <li class="rv"><span class="n">B</span><h3>Many states for each component</h3><p>Booking cards show live slots with their own discounts. Deals run countdowns. Ratings have five states, from high to missing. With light and dark mode, the restaurant header card alone has ten variants.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Cities with less content</h3><p>Leadership asked that the page work in smaller cities too, where there are fewer restaurants and offers. Modules had to look complete with limited content.</p></li>
+          <li class="rv"><span class="n">D</span><h3>Sponsored placements</h3><p>Brands pay for space on the homepage. These placements had to be useful to the diner as well. If diners skip them, the placement has no value for the brand.</p></li>
+        </ul>
+        <figure class="fig rv" style="margin-top:clamp(50px,7vh,80px);max-width:520px">
+          <div class="frame frame--auto" style="background:#262b22" data-zoom><img src="assets/dineout-home/rating-states.jpg" alt="The restaurant header card in five rating states, each in light and dark" loading="lazy" /></div>
+          <figcaption><b>Fig. 02</b> The restaurant header card: five rating states in two themes</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE APPROACH ============ -->
+    <section class="sec" data-chap="The approach">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§03</span> The approach</p>
+        <h2 class="h2 rv">How we <em>approached it</em></h2>
+        <div class="calls" style="--n:2">
+          <article class="call rv"><span class="call__n"><b>01</b>Purpose</span><h3>A defined job for every module</h3>
+            <p>Before designing a module, we wrote down what it does for the diner and what it does for the business. Modules without a clear answer to both were dropped.</p>
+            <dl><div><dt>Chose</dt><dd>A written job for each module</dd></div><div class="no"><dt>Over</dt><dd>Adding modules to fill the page</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>02</b>Campaigns</span><h3>A reusable masthead for campaigns</h3>
+            <p>The top of the page is a hero banner, four offer tiles and a DineCash strip. The layout is fixed and only the creative changes, so marketing can launch a new campaign without layout work from design or engineering.</p>
+            <dl><div><dt>Chose</dt><dd>One layout, new creative per campaign</dd></div><div class="no"><dt>Over</dt><dd>A custom layout for each campaign</dd></div></dl></article>
+          <article class="call rv"><span class="call__n"><b>03</b>Revenue</span><h3>Sponsored space designed as curation</h3>
+            <p>Paid placements are presented as collections and featured picks, such as a collection "powered by" a partner. Diners get a relevant shortlist, and partners get a guaranteed placement.</p>
+            <dl><div><dt>Chose</dt><dd>Sponsored collections and featured cards</dd></div><div class="no"><dt>Over</dt><dd>Banner ads between sections</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>04</b>Delivery</span><h3>Delivery in two milestones</h3>
+            <p>M1 covers the core storefront: the masthead, booking, discovery and the sponsored surfaces. M2 adds the mood widget and its additional use cases.</p>
+            <dl><div><dt>Chose</dt><dd>Core storefront first, mood widget second</dd></div><div class="no"><dt>Over</dt><dd>A single large release</dd></div></dl></article>
+        </div>
+        <div class="two two--mid" style="margin-top:clamp(70px,10vh,110px)">
+          <div>
+            <h3 class="h3 h3--flush rv">Design <em>principles</em></h3>
+            <p class="body rv"><strong>Curated, not created.</strong> The page should read as a set of recommendations for the diner.</p>
+            <p class="body rv"><strong>Space efficient yet de-cluttered.</strong> Show more on each screen without making it feel dense.</p>
+            <p class="body rv"><strong>Elegant yet playful.</strong> A premium look, with room for personality in campaigns and illustrations.</p>
+          </div>
+          <figure class="fig rv"><div class="frame frame--auto" data-zoom><img src="assets/dineout-home/mood-collage.jpg" alt="Moodboard: editorial layouts, colour blocking and playful shapes" loading="lazy" /></div><figcaption><b>Fig. 03</b> Moodboard: editorial layouts, colour blocking and playful shapes</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE SOLUTION ============ -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04</span> The solution</p>
+        <h2 class="h2 rv">The redesigned <em>storefront</em></h2>
+        <div class="flow flow--phone">
+          <div class="flow__stage"><div class="flow__screens">
+            <div class="phone"><img src="assets/dineout-home/light-1-top.jpg" alt="Campaign masthead with offer tiles, then Your activity and In the spotlight" /></div>
+            <div class="phone"><img src="assets/dineout-home/light-2-top.jpg" alt="What's your preference: popular spots and cuisines, deals of the week, popular chains" loading="lazy" /></div>
+            <div class="phone"><img src="assets/dineout-home/light-3-top.jpg" alt="Top curations in your city, a partner collection and the 2X DineCash collection" loading="lazy" /></div>
+            <div class="phone"><img src="assets/dineout-home/light-4-top.jpg" alt="Culinary experiences and the Dineout Luxe entry point" loading="lazy" /></div>
+            <div class="phone"><img src="assets/dineout-home/light-5-top.jpg" alt="The restaurant feed with cashback tags, ratings and a pinned Pay bill bar" loading="lazy" /></div>
+          </div></div>
+          <div class="flow__steps">
+            <div class="step"><div class="phone step__shot"><img src="assets/dineout-home/light-1-top.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">01</span> Masthead</p><h3>Campaign masthead and offers</h3><p>The page opens with the current campaign, four offer tiles and a DineCash strip. Your activity sits right below, so returning diners can continue from their wishlist and recent places.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/dineout-home/light-2-top.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">02</span> Discovery</p><h3>Popular spots, cuisines and chains</h3><p>Diners who have a rough idea of what they want can narrow down by area, cuisine or a brand they know. Each tile opens a restaurant list.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/dineout-home/light-3-top.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">03</span> Curation</p><h3>Collections and 2X DineCash</h3><p>Curated collections, partner collections and the 2X DineCash collection. These are also the main sponsored surfaces on the page.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/dineout-home/light-4-top.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">04</span> Editorial</p><h3>Scenes and Luxe</h3><p>Scenes lists events and experiences in the city. Luxe is a separate entry point for premium dining, with its own visual style.</p></div>
+            <div class="step"><div class="phone step__shot"><img src="assets/dineout-home/light-5-top.jpg" alt="" loading="lazy" /></div>
+              <p class="label"><b>▲</b><span class="n">05</span> Feed</p><h3>Restaurant feed</h3><p>The full restaurant list comes after the curated sections. Each card shows the offer, the rating and a short description. An active booking stays pinned at the bottom with a Pay bill button.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the jobs, on paper -->
+    <section class="sec sec--paper" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.1</span> Jobs to be done</p>
+        <div class="two two--wl">
+          <h3 class="h3 h3--flush rv">Jobs to be done <em>for each module</em></h3>
+          <p class="body rv">Each module has a job for the diner and a job for the business. This is the list we reviewed with leadership.</p>
+        </div>
+        <ol class="jobs">
+          <li class="rv"><span class="n">01</span><h3>What's your mood today?</h3><p><b>Diner</b>When I do not know where to go, help me turn how I feel into a starting point.</p><p class="biz"><b>Business</b>Remove decision paralysis and extend the use cases that lead to a booking.</p></li>
+          <li class="rv"><span class="n">02</span><h3>Your activity</h3><p><b>Diner</b>When I come back, let me pick up where I left off.</p><p class="biz"><b>Business</b>Avoid restarting discovery for returning diners.</p></li>
+          <li class="rv"><span class="n">03</span><h3>Popular spots and cuisines</h3><p><b>Diner</b>When I half know what I want, let me narrow by places or cuisines I recognise.</p><p class="biz"><b>Business</b>Shorten the path to a restaurant list.</p></li>
+          <li class="rv"><span class="n">04</span><h3>Popular chains</h3><p><b>Diner</b>When I want something familiar, show me brands I already trust.</p><p class="biz"><b>Business</b>Give chain partners reliable homepage presence.</p></li>
+          <li class="rv"><span class="n">05</span><h3>Deals of the day · Steal Store</h3><p><b>Diner</b>When I can act now, show me limited-time deals that make the decision easy.</p><p class="biz"><b>Business</b>Surface exclusive and incremental deals with urgency.</p></li>
+          <li class="rv"><span class="n">06</span><h3>Book now · Spotlight</h3><p><b>Diner</b>When I am ready, let me see great places and book a slot from the card.</p><p class="biz"><b>Business</b>Turn inspiration into immediate bookings.</p></li>
+          <li class="rv"><span class="n">07</span><h3>2X DineCash</h3><p><b>Diner</b>When I want to earn more, help me find restaurants that pay 2X.</p><p class="biz"><b>Business</b>Steer demand to restaurants in the 2X framework.</p></li>
+          <li class="rv"><span class="n">08</span><h3>Trending · Scenes</h3><p><b>Diner</b>When I want to know what the city is into, give me trusted editorial picks.</p><p class="biz"><b>Business</b>Editorial curation that supports collections and partners.</p></li>
+          <li class="rv"><span class="n">09</span><h3>Luxe</h3><p><b>Diner</b>When it is a special night, take me straight to premium dining.</p><p class="biz"><b>Business</b>A dedicated entry point for high-value dining.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- monetisation surfaces -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.2</span> Monetisation</p>
+        <div class="two two--wl">
+          <h3 class="h3 h3--flush rv">Monetisation <em>surfaces</em></h3>
+          <p class="body rv">The brief was to monetise high-visibility homepage space through guaranteed brand placements, while keeping the page relevant to diners. There are seven surfaces. Each has a goal and a revenue lever.</p>
+        </div>
+        <div class="ledger rv">
+          <div><span>Surface</span><span>Goal</span><span>Revenue lever</span></div>
+          <div><b>Masthead hero</b><span>Showcase events, category awareness and brand-exclusive campaigns</span><i>Campaign and brand placement</i></div>
+          <div><b>Offer tiles</b><span>Make the campaign actionable in one tap</span><i>Campaign merchandising</i></div>
+          <div><b>Stacked card</b><span>Guaranteed brand placement that stays relevant</span><i>Guaranteed brand placement</i></div>
+          <div><b>Featured collections</b><span>Growth-driving collections with a brand partner</span><i>"Powered by" partner collections</i></div>
+          <div><b>2X DineCash</b><span>Help diners find restaurants offering 2X benefits</span><i>Loyalty earn and burn</i></div>
+          <div><b>Steal Store</b><span>Limited-time and exclusive deals</span><i>Deal drops with partner brands</i></div>
+          <div><b>Bank offer strip</b><span>Add a co-funded reason to book</span><i>Bank partnerships</i></div>
+        </div>
+        <figure class="fig rv" style="margin-top:clamp(50px,7vh,80px)">
+          <div class="board board--low" data-lenis-prevent><img src="assets/dineout-home/hp-variants.jpg" alt="The same homepage with different campaign mastheads: Friends Zone, Share and Save, Brunch it up, Diva Eats and a Starbucks offer" loading="lazy" /></div>
+          <figcaption><b>Fig. 04</b> The same layout with different campaigns: Friends Zone, Share &amp; Save, Brunch it up, Diva Eats and Starbucks. Scroll sideways.</figcaption></figure>
+        <div class="two two--mid" style="margin-top:clamp(50px,8vh,90px)">
+          <figure class="fig rv"><div class="frame frame--auto" data-zoom><img src="assets/dineout-home/steal.jpg" alt="The GIRF masthead, the switch into Steal Store, and the Daily Drop with a countdown and top-tier brands" loading="lazy" /></div><figcaption><b>Fig. 05</b> The GIRF masthead and the transition into Steal Store</figcaption></figure>
+          <div>
+            <h3 class="h3 h3--flush rv">Steal <em>Store</em></h3>
+            <p class="body rv">Steal Store is a separate destination for limited-time deals from large brands. It has its own purple theme, a Daily Drop with a countdown, and top-tier brands at the top.</p>
+            <p class="body rv">Diners enter it from the homepage through a short transition screen. Keeping deals in their own space lets the homepage stay focused on dining.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- light and dark -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.3</span> Light and dark</p>
+        <div class="two two--mid">
+          <div>
+            <h3 class="h3 h3--flush rv">Light and <em>dark mode</em></h3>
+            <p class="body rv">Every module was designed in both themes at the same time.</p>
+            <p class="body rv">In dark mode the surfaces are near-black, so food photography and campaign creative stand out. Green remains the primary action colour and the gold 2X DineCash badge is unchanged. Rating chips keep all five states, and the pinned Book a table and Pay bill bar is present in both themes.</p>
+            <p class="hint rv" style="margin-top:22px">Scroll either phone. The other follows.</p>
+            <div class="duo__tabs rv" id="duoTabs">
+              <button type="button" class="is-on" data-i="0">Masthead</button><button type="button" data-i="1">Discovery</button><button type="button" data-i="2">Curation</button><button type="button" data-i="3">Editorial</button><button type="button" data-i="4">Feed</button>
+            </div>
+          </div>
+          <div class="duo rv">
+            <figure><div class="phone"><div class="duo__scroll" data-lenis-prevent tabindex="0" aria-label="The homepage in light, scrollable">
+              <img src="assets/dineout-home/light-1.jpg" alt="Homepage, light: masthead" loading="lazy" /><img src="assets/dineout-home/light-2.jpg" alt="Homepage, light: discovery" loading="lazy" /><img src="assets/dineout-home/light-3.jpg" alt="Homepage, light: curation" loading="lazy" /><img src="assets/dineout-home/light-4.jpg" alt="Homepage, light: editorial" loading="lazy" /><img src="assets/dineout-home/light-5.jpg" alt="Homepage, light: feed" loading="lazy" />
+            </div></div><figcaption>Light</figcaption></figure>
+            <figure><div class="phone"><div class="duo__scroll" data-lenis-prevent tabindex="0" aria-label="The homepage in dark, scrollable">
+              <img src="assets/dineout-home/dark-1.jpg" alt="Homepage, dark: masthead" loading="lazy" /><img src="assets/dineout-home/dark-2.jpg" alt="Homepage, dark: discovery" loading="lazy" /><img src="assets/dineout-home/dark-3.jpg" alt="Homepage, dark: curation" loading="lazy" /><img src="assets/dineout-home/dark-4.jpg" alt="Homepage, dark: editorial" loading="lazy" /><img src="assets/dineout-home/dark-5.jpg" alt="Homepage, dark: feed" loading="lazy" />
+            </div></div><figcaption>Dark</figcaption></figure>
+          </div>
+        </div>
+        <figure class="fig rv" style="margin:clamp(60px,9vh,100px) auto 0;max-width:640px">
+          <div class="frame frame--auto" data-zoom><img src="assets/dineout-home/rdp-top.jpg" alt="The restaurant page in light and dark, side by side" loading="lazy" /></div>
+          <figcaption><b>Fig. 06</b> The restaurant page in light and dark: 2X DineCash header, offers, insights and menu</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ 05 · PROCESS ============ -->
+    <section class="sec" data-chap="Process">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§05</span> Process</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">Process and <em>iterations</em></h2>
+          <div>
+            <p class="body rv">The Figma file has 15 pages. The largest is the feedback page, where each cluster of screens is a round of iteration after a review.</p>
+            <p class="body rv">As design manager I ran the reviews, set the direction with the team, and designed some parts myself.</p>
+          </div>
+        </div>
+        <figure class="fig rv" style="margin-top:clamp(40px,6vh,64px)">
+          <div class="board" data-lenis-prevent><img src="assets/dineout-home/feedback.jpg" alt="The feedback page in Figma at full width: cluster after cluster of homepage iterations" loading="lazy" /></div>
+          <figcaption><b>Fig. 07</b> The feedback page in Figma. Each cluster is a round of iterations after a review. Scroll sideways.</figcaption></figure>
+        <ol class="timeline">
+          <li class="rv"><time>Moodboard</time><span><strong>References, a colour palette and three design principles.</strong></span></li>
+          <li class="rv"><time>Exploration</time><span><strong>Layout options and pilot studies:</strong> hero carousel creatives, a loader prototype and drag behaviour.</span></li>
+          <li class="rv"><time>Frameworks</time><span><strong>Skeleton pages with the job of each widget written beside it.</strong> Leadership reviewed these, and the M1 and M2 scope was decided here.</span></li>
+          <li class="rv"><time>Review</time><span><strong>Leadership feedback:</strong> Tier 1 versus smaller cities, removing what does not work, a storefront that works for users and restaurants, and space for bets.</span></li>
+          <li class="rv"><time>Final</time><span><strong>Final designs for M1 and M2,</strong> followed by the full dark theme.</span></li>
+        </ol>
+        <div class="grid-2" style="margin-top:clamp(50px,7vh,80px)">
+          <figure class="fig rv"><div class="frame frame--auto" data-zoom><img src="assets/dineout-home/leadership.jpg" alt="The leadership review board: M1 and M2 scope lists beside the homepage explorations" loading="lazy" /></div><figcaption><b>Fig. 08</b> Leadership review board with the M1 and M2 scope</figcaption></figure>
+          <figure class="fig rv rv-d1"><div class="frame frame--auto" data-zoom><img src="assets/dineout-home/pilot.jpg" alt="Pilot studies: hero carousel creatives, a loader prototype and drag behaviour" loading="lazy" /></div><figcaption><b>Fig. 09</b> Pilot studies: carousel creatives, a loader and drag behaviour</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · OUTCOME ============ -->
+    <section class="sec" data-chap="Outcome">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§06</span> Outcome</p>
+        <h2 class="h2 rv">What the redesign <em>delivered</em></h2>
+        <p class="body rv">Marketing has a masthead that can be re-skinned for each campaign. The business team has seven defined surfaces to sell. Engineering has one set of modules, with every state specified in light and dark.</p>
+        <div class="stats" style="--n:4">
+          <div class="stat rv is-hot"><b data-count="14">14</b><span>Modules on the homepage</span></div>
+          <div class="stat rv rv-d1"><b data-count="7">7</b><span>Monetisation surfaces</span></div>
+          <div class="stat rv rv-d2"><b data-count="10">10</b><span>Variants of the header card: five ratings in two themes</span></div>
+          <div class="stat rv rv-d3"><b data-count="2">2</b><span>Themes: light and dark</span></div>
+        </div>
+        <p class="body rv" style="margin-top:clamp(36px,5vh,56px)">Success is measured on ACB and DCB first, followed by home-to-booking conversion, taps on the hero and offer tiles, placement fill and DineCash share. The numbers will be added here once they are confirmed.</p>
+      </div>
+    </section>
+
+    <!-- ============ 07 · LEARNINGS ============ -->
+    <section class="sec" data-chap="Learnings">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§07</span> Learnings</p>
+        <h2 class="h2 rv">What I <em>learned</em></h2>
+        <div class="refl" style="--n:3">
+          <div class="rv"><b>01</b><h3>Agree on the purpose first</h3><p>Most of the effort went into aligning growth, revenue, marketing and design on what each part of the page is for. Writing the jobs down made the reviews faster.</p></div>
+          <div class="rv rv-d1"><b>02</b><h3>Build reusable structures</h3><p>With the masthead kit, a new campaign needs new creative and no new layout. This saves design and engineering time on every campaign.</p></div>
+          <div class="rv rv-d2"><b>03</b><h3>Design light and dark together</h3><p>It doubled the number of screens, but it showed us weak hierarchy early, while it was still easy to fix.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="sustane.html">
+      <span class="next__k"><b>▲</b>Next · Selected work 03 / 04</span>
+      <span class="next__t">Sustane</span>
+      <span class="next__l">A nutrition and health app that knows Indian food and your body's numbers.</span>
+    </a>
+    <footer class="foot"><span>Kallol Deb · Design Manager, Swiggy</span><a href="../index.html#work">↑ Back to Selected work</a><span>Dineout Redesign · 2026</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/case.js"></script>
+  <script>
+    // light and dark phones scroll together; the tabs jump both to a part of the page
+    (() => {
+      const cols = [...document.querySelectorAll(".duo__scroll")], tabs = [...document.querySelectorAll("#duoTabs button")];
+      if (cols.length < 2) return;
+      let lead = null, t = 0;
+      const frac = (el) => { const m = el.scrollHeight - el.clientHeight; return m > 0 ? el.scrollTop / m : 0; };
+      const mark = (f) => { const i = Math.min(4, Math.floor(f * 5 + 0.08)); tabs.forEach((b, k) => b.classList.toggle("is-on", k === i)); };
+      cols.forEach((el) => el.addEventListener("scroll", () => {
+        if (lead && lead !== el) return;
+        lead = el; clearTimeout(t); t = setTimeout(() => { lead = null; }, 140);
+        const f = frac(el); cols.forEach((o) => { if (o !== el) o.scrollTop = f * (o.scrollHeight - o.clientHeight); }); mark(f);
+      }, { passive: true }));
+      tabs.forEach((b) => b.addEventListener("click", () => {
+        const el = cols[0], img = el.querySelectorAll("img")[+b.dataset.i]; if (!img) return;
+        lead = null; el.scrollTo({ top: img.offsetTop, behavior: "smooth" });
+      }));
+    })();
+  </script>
+</body>
+</html>

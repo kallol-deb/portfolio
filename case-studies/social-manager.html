@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Manager · Kallol Deb</title>
+  <meta name="description" content="Case study: Social Manager, an AI content engine that plans, writes, voices, renders and queues a brand's social calendar. Designed and built by Kallol Deb with Claude." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../assets/fonts/pp-hatton-medium-500.otf" as="font" type="font/otf" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/case.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hud">
+    <a class="hud__mark" href="../index.html" data-cursor="Home">KD<sup>®</sup></a>
+    <a class="hud__back" href="../index.html#fuse"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M24 6H3M8 1L3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Human × AI</span></a>
+    <div class="hud__where"><b>Social Manager</b><i></i><span class="hud__chap" id="chap">Overview</span></div>
+    <span class="hud__file">AI file 02 / 03</span>
+    <i class="hud__prog" id="prog"></i>
+  </header>
+
+  <main>
+    <section class="hero" data-chap="Overview">
+      <div class="hero__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap">
+        <div class="strip hero__strip rv"><b>▲</b> AI file 02 — Content engine</div>
+        <h1 class="hero__title is-long rv rv-d1">Social Manager</h1>
+        <div class="hero__row">
+          <p class="hero__hook rv rv-d2">An AI content engine that plans, writes, voices, renders and queues <em style="font-style:normal;color:var(--pink)">a brand's whole social calendar.</em></p>
+          <dl class="spec rv rv-d3">
+            <div><dt>Role</dt><dd>Product, design and build. Solo.</dd></div>
+            <div><dt>Built with</dt><dd>Claude Code skills, Next.js, Remotion, Supabase</dd></div>
+            <div><dt>Timeline</dt><dd>25 Oct – 20 Nov 2026</dd></div>
+            <div><dt>Runs</dt><dd>Sustane and Omni Coach, two wellness brands</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+    <div class="cover rv">
+      <figure class="fig"><div class="frame" data-zoom><img src="assets/social-manager/frame-editor.jpg" alt="The frame editor: a 7-day high-protein breakfasts reel, frames down the left, the live preview in the middle, and voiceover, camera move and image prompt on the right" /></div>
+        <figcaption><b>Fig. 01</b> The frame editor. It runs the real video template in the browser, so the preview is the export.</figcaption></figure>
+    </div>
+
+    <!-- ============ 01 · THE PROBLEM ============ -->
+    <section class="sec" data-chap="The problem">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§01</span> The problem</p>
+        <div class="two two--wl">
+          <h2 class="h2 rv">Two brands. A strategy that needs <em>a reel a day.</em> One person.</h2>
+          <div>
+            <p class="body rv">Sustane (nutrition) and Omni Coach (training) are my own wellness apps. Studying the category showed what works: repeatable series and real Indian-food numbers. One leading account's "7-Day" card series reaches 200–580K views against a 50–70K baseline.</p>
+            <p class="body rv">The plan that came out of it asked for five reels and three stories a week. Each reel needs a hook, the right grams, art direction, a voiceover that says "katori" and "dal" properly, a render and a slot in the schedule. That's a team's job.</p>
+          </div>
+        </div>
+        <ol class="pains" style="--n:3">
+          <li class="pain rv"><span class="pain__tag">Schedulers</span><span class="pain__n">01</span><h3>They post. They don't plan.</h3><p>Scheduling tools move finished posts around a calendar. None of them knows the strategy or decides what to make next.</p></li>
+          <li class="pain rv rv-d1"><span class="pain__tag">AI video</span><span class="pain__n">02</span><h3>Wrong words, burnt in</h3><p>Generative video tools mispronounce Indian food words and burn gibberish captions into the frame. In one test, a clip came back unusable.</p></li>
+          <li class="pain rv rv-d2"><span class="pain__tag">Editors</span><span class="pain__n">03</span><h3>No idea of the brand</h3><p>Video editors are powerful, but they don't know the series, the brand rules or how long a 15-second voiceover can be.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 02 · WHY IT'S HARD ============ -->
+    <section class="sec" data-chap="Why it's hard">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§02</span> Why it's hard</p>
+        <h2 class="h2 rv">Good content is <em>taste plus arithmetic.</em></h2>
+        <p class="body rv">Automating posts is easy. Automating posts worth watching meant encoding the judgement a content team carries in its head.</p>
+        <ul class="rows">
+          <li class="rv"><span class="n">A</span><h3>Strategy compounds. Random doesn't.</h3><p>The engine has to work from pillars, series and hook patterns, not from "make a post about protein".</p></li>
+          <li class="rv"><span class="n">B</span><h3>The numbers must be right</h3><p>A nutrition brand lives or dies on grams. Hindi lines are written in Devanagari, and a pronunciation file fixes words like katori and dal.</p></li>
+          <li class="rv"><span class="n">C</span><h3>Fifteen seconds is a budget</h3><p>Every voice speaks at its own pace. A 15-second reel has room for about 26 English words, and every scene change costs a pause.</p></li>
+          <li class="rv"><span class="n">D</span><h3>Images cost money and carry licences</h3><p>Paying per image adds up across a calendar, and some popular open models can't be used commercially.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 · THE APPROACH ============ -->
+    <section class="sec" data-chap="The approach">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§03</span> The approach</p>
+        <h2 class="h2 rv">Encode the judgement. <em>Keep a human at the gate.</em></h2>
+        <div class="calls" style="--n:2">
+          <article class="call rv"><span class="call__n"><b>01</b>Strategy</span><h3>The plan is the input.</h3>
+            <p>The plan page holds four pillars with their share of output, six repeatable series and ten hook patterns. "Make this post" writes a brief, and a Claude Code skill turns it into a full post, with a direction sheet explaining every creative choice.</p>
+            <dl><div><dt>Pillars</dt><dd>Real numbers 40% · 7-day plans 25% · Desi protein 20% · Body score 15%</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>02</b>Control</span><h3>Nothing publishes without me.</h3>
+            <p>Everything lands in a review queue with a compliance check. I approve it, edit it frame by frame, or ask the AI to redo it. The engine drafts and I decide.</p>
+            <dl><div><dt>Chose</dt><dd>A review queue as a human gate</dd></div><div class="no"><dt>Over</dt><dd>Fully automatic posting</dd></div></dl></article>
+          <article class="call rv"><span class="call__n"><b>03</b>Images</span><h3>Local and licence-clean.</h3>
+            <p>Stills are generated on my laptop with an Apache-2.0 model, so commercial use is clear and every image is free. I rejected a popular model over its non-commercial licence. The motion comes from camera moves in the render.</p>
+            <dl><div><dt>Chose</dt><dd>Z-Image-Turbo, running locally</dd></div><div class="no"><dt>Over</dt><dd>Paid image APIs, or non-commercial models</dd></div></dl></article>
+          <article class="call rv rv-d1"><span class="call__n"><b>04</b>Voice</span><h3>Lock the voice by ear.</h3>
+            <p>Each brand's voice is locked to a take I approved by listening. Every render records three takes and keeps the one closest to it, and a test guards the settings so they can't drift.</p>
+            <dl><div><dt>Chose</dt><dd>One take for the whole script, split at word timings</dd></div><div class="no"><dt>Over</dt><dd>Line-by-line clips that never match</dd></div></dl></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · THE SOLUTION ============ -->
+    <section class="sec" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04</span> The solution</p>
+        <h2 class="h2 rv">From weekly plan <em>to posted reel.</em></h2>
+        <div class="flow" style="--ar:16/10">
+          <div class="flow__stage"><div class="flow__screens">
+            <figure class="frame" data-zoom><img src="assets/social-manager/plan.jpg" alt="The content plan: seven days, one series a day, each with a Make this post button" /></figure>
+            <figure class="frame" data-zoom><img src="assets/social-manager/create.jpg" alt="New post wizard: idea, scenes, Claude art-directs" loading="lazy" /></figure>
+            <figure class="frame" data-zoom><img src="assets/social-manager/queue.jpg" alt="The review queue: drafts that need review, with the reel preview and its script" loading="lazy" /></figure>
+            <figure class="frame" data-zoom><img src="assets/social-manager/editor.jpg" alt="The video editor: clips, filler-word cleanup, and a row of looks under the preview" loading="lazy" /></figure>
+          </div></div>
+          <div class="flow__steps">
+            <div class="step"><figure class="frame step__shot" style="aspect-ratio:16/10"><img src="assets/social-manager/plan.jpg" alt="" loading="lazy" /></figure>
+              <p class="label"><b>▲</b><span class="n">01</span> Plan</p><h3>A week, written from the strategy.</h3><p>Seven slots, one series a day, each with its hook pattern and format. One click fills the whole week. Filling the last full week took about three hours.</p></div>
+            <div class="step"><figure class="frame step__shot" style="aspect-ratio:16/10"><img src="assets/social-manager/create.jpg" alt="" loading="lazy" /></figure>
+              <p class="label"><b>▲</b><span class="n">02</span> Make</p><h3>Idea, scenes, art direction.</h3><p>For a one-off, a three-step wizard goes from an idea to scenes, and then Claude art-directs: the copy, image prompts, camera moves and a voiceover sized to the reel's length.</p></div>
+            <div class="step"><figure class="frame step__shot" style="aspect-ratio:16/10"><img src="assets/social-manager/queue.jpg" alt="" loading="lazy" /></figure>
+              <p class="label"><b>▲</b><span class="n">03</span> Review</p><h3>Everything waits for a yes.</h3><p>Drafts arrive with the reel, the caption, hashtags and Claude's direction sheet. I can edit the text, redo it with AI, or open the frame editor and change any scene.</p></div>
+            <div class="step"><figure class="frame step__shot" style="aspect-ratio:16/10"><img src="assets/social-manager/editor.jpg" alt="" loading="lazy" /></figure>
+              <p class="label"><b>▲</b><span class="n">04</span> Edit footage</p><h3>Raw clips in, a reel out.</h3><p>For real footage, the editor transcribes on device, cuts fillers and long silences, cleans the voice, cuts the subject out from the background, and applies one of 12 looks with captions. It even picks the cover frame.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tight" data-chap="The solution">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§04.1</span> What it makes</p>
+        <div class="phones" style="--n:4;max-width:1180px">
+          <div class="rv"><div class="phone"><video src="assets/social-manager/reel-7day.mp4" poster="assets/social-manager/reel-7day-poster.jpg" data-auto preload="none"></video></div></div>
+          <div class="rv rv-d1"><div class="phone"><video src="assets/social-manager/reel-race.mp4" poster="assets/social-manager/reel-race-poster.jpg" data-auto preload="none"></video></div></div>
+          <div class="rv rv-d2"><div class="phone"><img src="assets/social-manager/cover-myths.jpg" alt="Cover: 50G protein from soya?!" loading="lazy" /></div></div>
+          <div class="rv rv-d3"><div class="phone"><img src="assets/social-manager/cover-chai.jpg" alt="Cover: Your chai isn't the problem" loading="lazy" /></div></div>
+        </div>
+        <p class="hint rv" style="text-align:center;margin-top:24px">7-Day high-protein breakfasts · Who wins the protein race? · Generated covers</p>
+        <figure class="fig rv" style="margin-top:clamp(60px,9vh,100px)"><div class="frame frame--auto" data-zoom><img src="assets/social-manager/looks.jpg" alt="One footage frame shown in seven looks: Editorial, Lockup, Paper collage, and more" loading="lazy" /></div>
+          <figcaption><b>Fig. 02</b> One frame, seven looks. Each look is a full caption and grade system, not a filter.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ 05 · OUTCOME ============ -->
+    <section class="sec" data-chap="Outcome">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§05</span> Outcome</p>
+        <h2 class="h2 rv">A content team's week, <em>in an afternoon.</em></h2>
+        <p class="body rv">Built in under four weeks and scoped by workspace from day one, so it can become a multi-tenant product. Publishing to Instagram and Facebook is built and waiting on the brands' Meta tokens.</p>
+        <div class="stats" style="--n:4">
+          <div class="stat rv is-hot"><b data-count="24">24</b><span>Reels rendered</span></div>
+          <div class="stat rv rv-d1"><b data-count="62">62</b><span>Stills generated locally, at zero cost</span></div>
+          <div class="stat rv rv-d2"><b data-count="9">9</b><span>Voices in English and Hindi</span></div>
+          <div class="stat rv rv-d3"><b data-count="12">12</b><span>Editor looks · 15 caption presets</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · REFLECTIONS ============ -->
+    <section class="sec" data-chap="Reflections">
+      <div class="wrap">
+        <p class="label rv"><b>▲</b><span class="n">§06</span> Reflections</p>
+        <h2 class="h2 rv">The hard part was never <em>the AI.</em></h2>
+        <div class="refl" style="--n:3">
+          <div class="rv"><b>01</b><h3>Measure, don't guess.</h3><p>Every voice's pace was measured with real renders. English runs about 1.75 words a second of the cap, Hindi about 1.9. The word budgets came from that, not from a prompt.</p></div>
+          <div class="rv rv-d1"><b>02</b><h3>Negative prompts don't work. Framing does.</h3><p>The brand style kept adding thalis and people to every frame. Tight macro shots on black fixed what "no people" never could.</p></div>
+          <div class="rv rv-d2"><b>03</b><h3>Automate the work, not the taste.</h3><p>The engine drafts everything. The approval stays with a person, and that's what keeps the brand sounding like itself.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="pixel-pilot.html">
+      <span class="next__k"><b>▲</b>Next · AI file 03 / 03</span>
+      <span class="next__t">Pixel Pilot</span>
+      <span class="next__l">An AI design review that compares the mock with the build.</span>
+    </a>
+    <footer class="foot"><span>Kallol Deb · Design Manager, Swiggy</span><a href="../index.html#fuse">↑ Back to Human × AI</a><span>Social Manager · 2026</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/case.js"></script>
+</body>
+</html>

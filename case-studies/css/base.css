@@ -1,0 +1,70 @@
+/* =========================================================
+   CASE STUDIES — the base every case study shares (Dineout included): type, colour, grain, cursor, HUD. Same system as the home page (css/style.css):
+   black, paper grey, signal red, pink. PP Hatton for display, Geist for text, JetBrains Mono for data.
+   Notched spec-sheet paper, crosshair targets, bordered status strips, film grain.
+   Every case reads the same way: problem → why it's hard → approach → solution → outcome → reflections.
+   ========================================================= */
+@font-face { font-family: "Hatton"; src: url(../../assets/fonts/pp-hatton-ultralight-200.otf) format("opentype"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Hatton"; src: url(../../assets/fonts/pp-hatton-medium-500.otf) format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Hatton"; src: url(../../assets/fonts/pp-hatton-bold-700.otf) format("opentype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #0b0b0a;
+  --bg-2: #141413;
+  --bg-3: #1b1b19;
+  --paper: #ecebe4;
+  --paper-2: rgba(236, 235, 228, .72);
+  --paper-3: rgba(236, 235, 228, .5);
+  --card: #dcdad5;
+  --ink: #111110;
+  --ink-2: #3a3936;
+  --ink-3: #6d6b66;
+  --steel: #8b8a84;
+  --signal: #e3262c;
+  --pink: #f2b5b8;
+  --rule: rgba(236, 235, 228, .16);
+  --rule-ink: rgba(17, 17, 16, .16);
+  --mx: clamp(20px, 6vw, 120px);
+  --max: 1320px;
+  --f-display: "Hatton", Georgia, serif;
+  --f-text: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --notch: polygon(0 18px, 18px 0, 36% 0, calc(36% + 10px) 8px, calc(100% - 18px) 8px, 100% 26px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 64% 100%, calc(64% - 10px) calc(100% - 8px), 18px calc(100% - 8px), 0 calc(100% - 26px));
+  --cut: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: var(--bg); color: var(--paper); font-family: var(--f-text); font-weight: 300; font-size: 17px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: var(--signal); color: var(--paper); }
+.mono { font-family: var(--f-mono); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- film grain (same as the home page) ---------- */
+.grain { position: fixed; inset: -50%; z-index: 45; pointer-events: none; opacity: .07; background: url(../../assets/grain.png) 0 0 / 256px 256px; animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-7%, 4%); } 40% { transform: translate(5%, -6%); } 60% { transform: translate(-3%, -2%); } 80% { transform: translate(6%, 5%); } 100% { transform: translate(0, 0); } }
+
+/* ---------- HUD: the home page's top bar, plus where you are in the case ---------- */
+.hud { position: fixed; left: 0; right: 0; top: 0; z-index: 50; display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: clamp(14px, 2vw, 28px);
+  padding: 12px clamp(14px, 1.6vw, 28px); border-bottom: 1px solid rgba(255, 255, 255, .14); mix-blend-mode: difference; color: #fff;
+  font: 400 11px var(--f-text); text-transform: uppercase; letter-spacing: .05em; pointer-events: none; }
+.hud a { pointer-events: auto; }
+.hud__mark { font-family: var(--f-display); font-weight: 500; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.hud__mark sup { font-size: 7px; font-family: var(--f-text); }
+.hud__back { display: inline-flex; align-items: center; gap: 10px; }
+.hud__back svg { width: 20px; height: 10px; transition: transform .5s var(--ease); }
+.hud__back:hover svg { transform: translateX(-4px); }
+.hud__where { justify-self: center; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.hud__where b { font-weight: 600; }
+.hud__where i { width: 4px; height: 4px; background: currentColor; opacity: .6; }
+.hud__chap { min-width: 12ch; }
+.hud__file { text-align: right; font-variant-numeric: tabular-nums; }
+.hud__prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); mix-blend-mode: normal; }
+@media (max-width: 760px) { .hud { grid-template-columns: auto 1fr auto; } .hud__file { display: none; } .hud__where { justify-self: end; } .hud__where b, .hud__where i { display: none; } }
+
+
