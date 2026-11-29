@@ -15,7 +15,7 @@
   const btn = document.getElementById("soundBtn");
   const S = (window.__snap = window.__snap || { p: 0 });
   const KEY = "kd-sound";
-  let wanted = true; // every visit launches with sound on (switching it off lasts for that visit only)
+  let wanted = false; // every visit launches with sound off; the prompt or the toggle switches it on
   try { localStorage.removeItem(KEY); } catch (e) {} // forget any "off" saved by an earlier version
   let ctx = null, master = null, mus = null, timer = null, on = false, dustGain = null, dustFilt = null;
   const LEVEL = 0.7;
@@ -180,7 +180,7 @@
   const label = () => {
     const live = on && !!ctx && ctx.state === "running";
     if (btn) { btn.classList.toggle("is-on", live); btn.setAttribute("aria-pressed", String(live)); btn.querySelector("span").textContent = live ? "Sound on" : "Sound off"; }
-    if (cta) cta.classList.toggle("is-on", wanted && !live && !ctaGone);
+    if (cta) cta.classList.toggle("is-on", !live && !ctaGone);
   };
   const setOn = (v) => {
     on = v;
@@ -214,37 +214,26 @@
     } else onState();
   };
 
-  // Sound is on at every launch. We ask for audio the moment the page loads: browsers that allow it (a reload, a site
-  // you've used before, or one you've allowed sound on) play at once. Where the browser holds audio back until the
-  // visitor interacts, every click / tap / key / touch asks again, and the music starts on the first one it accepts.
+  // Sound is OFF at every launch. A prompt ("Turn on sound for a better experience") invites the visitor to switch it
+  // on; that click, or the toggle in the nav, starts the music (browsers only allow audio from a click / tap anyway).
   const running = () => ctx && ctx.state === "running";
-  const GESTURES = ["pointerdown", "mousedown", "pointerup", "mouseup", "touchstart", "touchend", "click", "keydown", "keyup"];
-  function unlisten() { GESTURES.forEach((g) => removeEventListener(g, first, true)); }
-  function first(e) {
-    if (e.target && e.target.closest && e.target.closest("#soundBtn, .sound-cta")) return; // the toggle and the prompt handle themselves
-    if (!wanted) { unlisten(); return; }
-    try { start(); } catch (err) {}
-  }
-  GESTURES.forEach((g) => addEventListener(g, first, true));
+  function unlisten() {}
   if (btn) {
     btn.addEventListener("click", () => {
-      // not actually playing yet (the browser was waiting for a click): this click starts it rather than switching it off
-      if (wanted && !running()) { start(); return; }
+      ctaGone = true; // they've found the toggle: the prompt has done its job
+      if (wanted && !running()) { start(); return; } // asked for but not playing yet: start it, don't switch it off
       wanted = !on;
       wanted ? start() : setOn(false);
       label();
     });
   }
-  // the prompt: shown once the site has loaded, for as long as the browser is holding the music back
   cta = document.createElement("div"); cta.className = "sound-cta";
   cta.innerHTML = `<button class="sound-cta__go" type="button"><span class="sound-cta__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Turn on sound for a better experience</button><button class="sound-cta__x" type="button" aria-label="Dismiss">\u00d7</button>`;
   document.body.appendChild(cta);
-  cta.querySelector(".sound-cta__go").addEventListener("click", () => { wanted = true; try { start(); } catch (e) {} });
-  cta.querySelector(".sound-cta__x").addEventListener("click", (e) => { e.stopPropagation(); ctaGone = true; wanted = false; unlisten(); label(); });
-  setOn(true);
-  try { start(); } catch (e) {} // ask straight away; if the browser says not yet, the prompt (or any click) starts it
-  label();
+  cta.querySelector(".sound-cta__go").addEventListener("click", () => { ctaGone = true; wanted = true; try { start(); } catch (e) {} label(); });
+  cta.querySelector(".sound-cta__x").addEventListener("click", () => { ctaGone = true; label(); });
+  setOn(false);
   document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
-  // Safari restores pages from its back/forward cache with the audio engine paused: ask again when the page is shown
-  addEventListener("pageshow", (e) => { if (e.persisted && wanted) { GESTURES.forEach((g) => addEventListener(g, first, true)); try { start(); } catch (err) {} } });
+  // Safari restores pages from its back/forward cache with the audio engine paused: if sound was on, start it again
+  addEventListener("pageshow", (e) => { if (e.persisted && wanted && on) { try { start(); } catch (err) {} } });
 })();
