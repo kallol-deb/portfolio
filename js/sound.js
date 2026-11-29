@@ -9,13 +9,14 @@
      · deep brass "braams" on the chord changes (the lower half of the site), and one big braam when your face snaps
    It also listens to the site: the snap blows a soft whoosh of dust; hovering a card ticks.
    Browsers only allow audio after a click / key press, so it fades in on the first one. The toggle (#soundBtn)
-   remembers your choice.
+   switches it off for the visit; every launch starts with sound on.
    ========================================================= */
 (() => {
   const btn = document.getElementById("soundBtn");
   const S = (window.__snap = window.__snap || { p: 0 });
   const KEY = "kd-sound";
-  let wanted = (() => { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } })();
+  let wanted = true; // every visit launches with sound on (switching it off lasts for that visit only)
+  try { localStorage.removeItem(KEY); } catch (e) {} // forget any "off" saved by an earlier version
   let ctx = null, master = null, mus = null, timer = null, on = false, dustGain = null, dustFilt = null;
   const LEVEL = 0.7;
   let I = 0.15; // intensity 0..1: how far into the story you are (set from the scroll in drive())
@@ -218,7 +219,6 @@
       if (wanted && !running()) { start(); unlisten(); return; }
       unlisten();
       wanted = !on;
-      try { localStorage.setItem(KEY, wanted ? "on" : "off"); } catch (e) {}
       wanted ? start() : setOn(false);
     });
     setOn(wanted); // the toggle says on from the start (no audio engine yet: setOn only sets the label)
