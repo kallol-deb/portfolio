@@ -199,7 +199,11 @@
   const start = () => {
     if (!ctx) { build(); ctx.addEventListener("statechange", onState); if (!driving) { driving = true; drive(); } }
     setOn(true);
-    if (ctx.state !== "running") { const p = ctx.resume(); if (p && p.then) p.then(onState).catch(() => {}); } else onState();
+    if (ctx.state !== "running") {
+      // Safari: besides resume(), a sound has to be started inside the click / tap itself to unlock audio, so play one silent sample
+      try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate); s.connect(ctx.destination); s.start(0); } catch (e) {}
+      const p = ctx.resume(); if (p && p.then) p.then(onState).catch(() => {});
+    } else onState();
   };
 
   // Sound is on at every launch. We ask for audio the moment the page loads: browsers that allow it (a reload, a site
@@ -225,4 +229,6 @@
   setOn(true);
   try { start(); } catch (e) {} // ask straight away; if the browser says not yet, the first interaction starts it
   document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
+  // Safari restores pages from its back/forward cache with the audio engine paused: ask again when the page is shown
+  addEventListener("pageshow", (e) => { if (e.persisted && wanted) { GESTURES.forEach((g) => addEventListener(g, first, true)); try { start(); } catch (err) {} } });
 })();
