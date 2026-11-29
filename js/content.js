@@ -28,8 +28,8 @@ window.SITE = {
     lede: "An early adopter, fluent in Claude, GPT and Gemini, and at home with image, video and coding models. I've built tools with them and woven them into my everyday workflow, to cut the busywork, move faster and ship well-thought-out work in a fraction of the time.",
     // the ring of cards round the flower hand: each opens its case study (line: the one-line subtext on the card)
     projects: [
-      { title: "Iconcraft", type: "Icon studio", status: "Live", line: "An icon studio that draws real, editable vectors.", preview: "assets/work/ai-iconcraft-cover.jpg", video: { src: "case-studies/assets/iconcraft/iconcraft-promo-1x1.mp4", poster: "case-studies/assets/iconcraft/iconcraft-promo-1x1-poster.jpg" }, href: "case-studies/iconcraft.html" }, // video (optional): the card gets "Play video", in the same overlay as Selected work
-      { title: "Social Manager", type: "Content engine", status: "Running", line: "An AI content engine that runs two brands' social calendars.", preview: "assets/work/ai-social.jpg", href: "case-studies/social-manager.html" },
+      { title: "Iconcraft", type: "Icon studio", status: "Live", line: "An icon studio that draws real, editable vectors.", preview: "assets/work/ai-iconcraft-clean.jpg", video: { src: "case-studies/assets/iconcraft/iconcraft-promo-1x1.mp4", poster: "case-studies/assets/iconcraft/iconcraft-promo-1x1-poster.jpg" }, href: "case-studies/iconcraft.html" }, // video (optional): the card gets "Play video", in the same overlay as Selected work
+      { title: "Social Manager", type: "Content engine", status: "Running", line: "An AI content engine that runs two brands' social calendars.", preview: "assets/work/ai-social-clean.jpg", href: "case-studies/social-manager.html" },
       { title: "Pixel Pilot", type: "Design QA tool", status: "Adopted at Swiggy", line: "An AI design review that compares the mock with the build.", preview: "assets/work/ai-pixel-pilot-cover.jpg", href: "case-studies/pixel-pilot.html" },
     ],
     // ready for later (their case studies are already in case-studies/):

@@ -192,38 +192,37 @@
     master.gain.setTargetAtTime(LEVEL, ctx.currentTime, 1.4);
     play();
   };
-  // start: must be called from a click / tap / key press the first time, so the browser lets the audio engine run
+  // start: builds the audio engine if needed and asks the browser to run it. Whenever the engine goes from
+  // not-running to running (now, or later on the visitor's first click / tap / key), the score is kicked off from the top.
+  let wasRunning = false;
+  const onState = () => { const r = ctx.state === "running"; if (r && !wasRunning) kick(); wasRunning = r; if (r) unlisten(); };
   const start = () => {
-    if (!ctx) { build(); if (!driving) { driving = true; drive(); } }
+    if (!ctx) { build(); ctx.addEventListener("statechange", onState); if (!driving) { driving = true; drive(); } }
     setOn(true);
-    if (ctx.state !== "running") { const p = ctx.resume(); if (p && p.then) p.then(kick).catch(() => {}); }
+    if (ctx.state !== "running") { const p = ctx.resume(); if (p && p.then) p.then(onState).catch(() => {}); } else onState();
   };
 
-  // Sound is on by default. Browsers only let a page play audio after the visitor's first click / tap / key, so:
-  // the toggle reads "Sound on" from launch, and the audio engine is created on the very first interaction
-  // (creating it earlier leaves some browsers with a silent engine until the toggle is switched off and on).
-  // If the browser already trusts the page (a reload, a visitor who has clicked before), it starts at once.
+  // Sound is on at every launch. We ask for audio the moment the page loads: browsers that allow it (a reload, a site
+  // you've used before, or one you've allowed sound on) play at once. Where the browser holds audio back until the
+  // visitor interacts, every click / tap / key / touch asks again, and the music starts on the first one it accepts.
   const running = () => ctx && ctx.state === "running";
-  const GESTURES = ["pointerdown", "mousedown", "pointerup", "touchend", "click", "keydown"];
-  const unlisten = () => GESTURES.forEach((g) => removeEventListener(g, first, true));
+  const GESTURES = ["pointerdown", "mousedown", "pointerup", "mouseup", "touchstart", "touchend", "click", "keydown", "keyup"];
+  function unlisten() { GESTURES.forEach((g) => removeEventListener(g, first, true)); }
   function first(e) {
     if (e.target && e.target.closest && e.target.closest("#soundBtn")) return; // the toggle handles itself
     if (!wanted) { unlisten(); return; }
-    start();
-    if (running()) unlisten(); else if (ctx) ctx.addEventListener("statechange", () => { if (running()) unlisten(); }, { once: true });
+    try { start(); } catch (err) {}
   }
   GESTURES.forEach((g) => addEventListener(g, first, true));
   if (btn) {
     btn.addEventListener("click", () => {
       // not actually playing yet (the browser was waiting for a click): this click starts it rather than switching it off
-      if (wanted && !running()) { start(); unlisten(); return; }
-      unlisten();
+      if (wanted && !running()) { start(); return; }
       wanted = !on;
       wanted ? start() : setOn(false);
     });
-    setOn(wanted); // the toggle says on from the start (no audio engine yet: setOn only sets the label)
-    const ua = navigator.userActivation;
-    if (wanted && ua && ua.hasBeenActive) { try { start(); if (running()) unlisten(); } catch (e) {} } // already allowed: play straight away
   }
+  setOn(true);
+  try { start(); } catch (e) {} // ask straight away; if the browser says not yet, the first interaction starts it
   document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
 })();

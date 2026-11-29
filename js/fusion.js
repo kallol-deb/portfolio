@@ -194,7 +194,13 @@ const main = async () => {
     x.fillStyle = "#1a1a19"; x.fillRect(0, 0, CW, CH); cover(x);
     // the frosted band: a blurred copy of the picture, faded in from the bottom
     const b = document.createElement("canvas"); b.width = CW; b.height = CH; const bx = b.getContext("2d");
-    bx.filter = "blur(16px)"; cover(bx); bx.filter = "none";
+    // blurred by shrinking the picture and scaling it back up, twice (canvas "filter" does nothing in Safari, which left these cards without the frost)
+    const s1 = document.createElement("canvas"), s2 = document.createElement("canvas");
+    s1.width = Math.round(CW / 6); s1.height = Math.round(CH / 6); s2.width = Math.round(CW / 22); s2.height = Math.round(CH / 22);
+    const c1 = s1.getContext("2d"), c2 = s2.getContext("2d");
+    c1.imageSmoothingQuality = c2.imageSmoothingQuality = bx.imageSmoothingQuality = "high";
+    if (im) { const k = Math.max(s1.width / im.width, s1.height / im.height); c1.drawImage(im, (s1.width - im.width * k) / 2, (s1.height - im.height * k) / 2, im.width * k, im.height * k); }
+    c2.drawImage(s1, 0, 0, s2.width, s2.height); c1.drawImage(s2, 0, 0, s1.width, s1.height); bx.drawImage(s1, 0, 0, CW, CH);
     bx.globalCompositeOperation = "destination-in";
     const m = bx.createLinearGradient(0, CH, 0, 0); m.addColorStop(0, "#000"); m.addColorStop(0.3, "#000"); m.addColorStop(0.5, "rgba(0,0,0,.5)"); m.addColorStop(0.68, "rgba(0,0,0,0)");
     bx.fillStyle = m; bx.fillRect(0, 0, CW, CH); x.drawImage(b, 0, 0);
