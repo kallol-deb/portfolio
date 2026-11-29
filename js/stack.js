@@ -40,6 +40,8 @@
       </div>
     </div>`).join("");
   const cards = [...stage.querySelectorAll(".sc")];
+  // two plain cards further back, one each side: the deck reads as a deeper stack (they only ever show as a sliver)
+  const ghosts = [-1, 1].map((s) => { const g = document.createElement("div"); g.className = "sc-ghost"; g.setAttribute("aria-hidden", "true"); g.dataset.s = s; stage.prepend(g); return g; });
 
   // ---------- the film overlay: the project's video, big, with sound ----------
   const ov = document.createElement("div");
@@ -84,6 +86,7 @@
     const frac = Math.min(0.72, Math.max(0.5, 0.7 - (W - 1000) * 0.0002));
     cw = portrait ? Math.min(W * 0.84, H * 0.96 * ar) : Math.min(W * frac, 1180, H * 0.95 * ar);
     stage.style.setProperty("--cw", `${Math.round(cw)}px`); stage.style.setProperty("--ch", `${Math.round(cw / ar)}px`);
+    ghosts.forEach((g) => { g.style.transform = `translate(-50%, -50%) translate3d(${(0.276 * (portrait ? 0.6 : 1) * cw * +g.dataset.s).toFixed(1)}px, 0, 0) scale(${portrait ? 0.82 : 0.8})`; });
   };
   layout(); addEventListener("resize", layout);
   new ResizeObserver(layout).observe(stage);

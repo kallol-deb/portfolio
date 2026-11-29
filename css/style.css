@@ -595,3 +595,11 @@ body:not(.is-loading) .rail { opacity: 1; }
   .foot [data-x="barcode"] { width: 120px; justify-self: end; }
   .foot > :last-child { justify-self: end; }
 }
+
+/* the deck: one more card further back on each side (a sliver only), so the stack reads deeper */
+.sc-ghost { position: absolute; left: 50%; top: 50%; width: var(--cw); height: var(--ch); z-index: 60; pointer-events: none;
+  border-radius: 14px; background: linear-gradient(180deg, #2c2c2b, #1f1f1e); border: 1px solid rgba(236, 235, 228, .1); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .7); }
+
+/* the landing: the dark fade behind the headline showed bands; a fine grain over the same area breaks them up */
+.poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(../assets/grain.png) 0 0 / 256px 256px; opacity: .1;
+  -webkit-mask-image: radial-gradient(78% 70% at 0% 100%, #000, rgba(0, 0, 0, .85) 46%, transparent 100%); mask-image: radial-gradient(78% 70% at 0% 100%, #000, rgba(0, 0, 0, .85) 46%, transparent 100%); }
