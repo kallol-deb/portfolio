@@ -10,9 +10,11 @@
   const ITEMS = C.craft, N = ITEMS.length;
   const pad = (n) => String(n).padStart(2, "0");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  track.style.height = `${100 + (N - 1) * 55}vh`; // a little over half a screen of scroll per line
+  const TOUCH = matchMedia("(pointer: coarse)").matches; // phones and tablets: a clean static list, one screen tall
+  track.style.height = TOUCH ? "" : `${100 + (N - 1) * 55}vh`; // a little over half a screen of scroll per line
   list.innerHTML = ITEMS.map((it, i) => `<li class="craft__it" data-i="${i}"><span class="craft__w">${esc(it.name)}</span><span class="mono craft__i">${pad(i + 1)}</span></li>`).join("");
   const rows = [...list.children];
+  if (TOUCH) { track.classList.add("is-static"); return; }
   const nEl = document.getElementById("craftN"), lineEl = document.getElementById("craftLine"), tagsEl = document.getElementById("craftTags"), side = document.querySelector(".craft__side");
   document.getElementById("craftTot").textContent = pad(N);
 
@@ -30,7 +32,7 @@
     tagsEl.innerHTML = (ITEMS[k].tags || []).map((t) => `<li>${esc(t)}</li>`).join("");
     side.classList.add("is-in");
   };
-  const update = () => { const st = stretch(); show(Math.min(N - 1, Math.max(0, Math.round(Math.min(1, Math.max(0, st.p)) * (N - 1))))); };
+  const update = () => { const st = stretch(); if (!(st.span > 0) || !isFinite(st.p)) return; show(Math.min(N - 1, Math.max(0, Math.round(Math.min(1, Math.max(0, st.p)) * (N - 1))))); };
   addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); update();
 
   // the type is as big as it can be while the longest line still fits the width (and a little room for the shift)

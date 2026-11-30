@@ -125,6 +125,12 @@
     clearTimeout(pageT); pageT = setTimeout(done, GLIDE * 1000 + 200);
   };
   const goTo = (k) => { k = Math.min(NP - 1, Math.max(0, k)); targetK = k; go(stopY(k, stretch())); };
+  // for the touch controller (js/touch.js): where the deck starts and ends, which card is in front, and a way to turn it
+  window.__stackNav = {
+    n: NP, go: goTo,
+    k: () => { const st = stretch(); return paging ? targetK : Math.min(NP - 1, Math.max(0, Math.round((-st.r.top / st.span) * (NP - 1)))); },
+    top: () => stretch().top, end: () => { const st = stretch(); return st.top + st.span; },
+  };
   addEventListener("wheel", (e) => {
     if (filmOpen || document.querySelector(".resume-ov.is-on")) return; // an overlay is up: leave the page alone
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;

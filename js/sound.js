@@ -233,6 +233,10 @@
   cta.querySelector(".sound-cta__go").addEventListener("click", () => { ctaGone = true; wanted = true; try { start(); } catch (e) {} label(); });
   cta.querySelector(".sound-cta__x").addEventListener("click", () => { ctaGone = true; label(); });
   setOn(false);
+  // it leaves by itself 3 seconds after it appears (it appears once the loader has finished)
+  const autoHide = () => setTimeout(() => { if (!ctaGone) { ctaGone = true; label(); } }, 900 + 3000);
+  if (!document.body.classList.contains("is-loading")) autoHide();
+  else { const mo = new MutationObserver(() => { if (!document.body.classList.contains("is-loading")) { mo.disconnect(); autoHide(); } }); mo.observe(document.body, { attributes: true, attributeFilter: ["class"] }); }
   document.addEventListener("visibilitychange", () => { if (!ctx) return; document.hidden ? ctx.suspend() : on && ctx.resume(); });
   // Safari restores pages from its back/forward cache with the audio engine paused: if sound was on, start it again
   addEventListener("pageshow", (e) => { if (e.persisted && wanted && on) { try { start(); } catch (err) {} } });

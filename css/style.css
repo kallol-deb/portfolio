@@ -615,3 +615,26 @@ body:not(.is-loading) .sound-cta.is-on { opacity: 1; visibility: visible; pointe
 .sound-cta__bars i:nth-child(2) { animation-delay: -.3s; } .sound-cta__bars i:nth-child(3) { animation-delay: -.6s; } .sound-cta__bars i:nth-child(4) { animation-delay: -.15s; }
 @media (max-width: 560px) { .sound-cta { top: 66px; max-width: calc(100vw - 28px); } .sound-cta button { font-size: 13px; } .sound-cta__go { padding: 12px 10px 12px 13px; gap: 9px; } }
 @media (prefers-reduced-motion: reduce) { .sound-cta__bars i { animation: none; height: 9px; } }
+
+/* ---------- touch browsing (js/touch.js): the page moves in whole steps, so the browser's own scrolling is off ---------- */
+html.is-touchnav, html.is-touchnav body { overscroll-behavior: none; touch-action: none; }
+html.is-touchnav .film-ov, html.is-touchnav .resume-ov, html.is-touchnav .film-ov *, html.is-touchnav .resume-ov * { touch-action: auto; }
+
+/* ---------- the landing on phones: the headline lower, smaller and looser; no red serial card ---------- */
+@media (max-width: 760px) {
+  .poster__br { display: none; }
+  .poster { padding-bottom: 96px; row-gap: 16px; }
+  .hero__name { font-size: 8.4vw; line-height: 1.12; }
+  .poster__bl { gap: 14px; }
+  .poster__para { font-size: 14px; line-height: 1.5; }
+}
+
+/* ---------- What I do on touch: a clean list, every line lit, no notes ---------- */
+.craft__track.is-static .craft__side { display: none; }
+.craft__track.is-static .craft__it { color: var(--paper); cursor: default; transform: none; }
+.craft__track.is-static .craft__list { align-self: center; padding-top: 0; row-gap: .08em; }
+.craft__track.is-static .craft__stick { grid-template-rows: auto 1fr; }
+.craft__track.is-static .craft__it { font-size: min(8.3vw, 64px); line-height: 1.16; }
+@media (max-width: 760px) { .poster { padding-bottom: 128px; } }
+html.is-touchnav .hero__scroll span { font-size: 0; }
+html.is-touchnav .hero__scroll span::after { content: "Swipe up"; font-size: 10px; }

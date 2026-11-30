@@ -357,6 +357,13 @@ const main = async () => {
     if (L) L.scrollTo(y, { duration: FGLIDE, easing: fEase, lock: true, force: true, onComplete: done }); else scrollTo({ top: y, behavior: "smooth" });
     clearTimeout(fT); fT = setTimeout(done, FGLIDE * 1000 + 200);
   };
+  // for the touch controller (js/touch.js)
+  window.__fuseNav = {
+    n: NPj, go: (k) => fGo(Math.min(NPj - 1, Math.max(0, k))), goP: (pp) => fGoP(pp),
+    k: () => (fPaging && fTarget >= 0 ? fTarget : Math.round(kOf(fspan().p))),
+    top: () => fspan().top, bloom: () => { const st = fspan(); return st.top + stopP(0) * st.span; }, end: () => { const st = fspan(); return st.top + st.span; },
+    held: () => holdY !== null,
+  };
   addEventListener("wheel", (e) => {
     if (holdY !== null) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX) || document.querySelector(".film-ov.is-on, .resume-ov.is-on")) return;
@@ -509,7 +516,7 @@ const main = async () => {
       lastStep = step;
       stepEl.textContent = step < 0 ? "00" : String(step + 1).padStart(2, "0");
       stepNameEl.textContent = step < 0 ? "Reach" : WORK[step] ? WORK[step].title : "";
-      hintEl.textContent = step < 0 ? "Scroll to connect" : (coarse ? "Tap to open · " : "Click to open · ") + (step < NPj - 1 ? "scroll to turn" : "scroll on");
+      hintEl.textContent = step < 0 ? (coarse ? "Swipe up to connect" : "Scroll to connect") : coarse ? "Tap to open · swipe sideways" : "Click to open · " + (step < NPj - 1 ? "scroll to turn" : "scroll on");
     }
     if (flashEl) { flashEl.style.setProperty("--fx", `${(cx / W) * 100}%`); flashEl.style.setProperty("--fy", `${(cy / H) * 100}%`); }
 
