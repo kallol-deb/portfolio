@@ -638,3 +638,13 @@ html.is-touchnav .film-ov, html.is-touchnav .resume-ov, html.is-touchnav .film-o
 @media (max-width: 760px) { .poster { padding-bottom: 128px; } }
 html.is-touchnav .hero__scroll span { font-size: 0; }
 html.is-touchnav .hero__scroll span::after { content: "Swipe up"; font-size: 10px; }
+
+/* the AI section on phones: the subtext sits right under the statement, clear of the cards (no panel needed up there) */
+@media (max-width: 860px) {
+  .fuse .fuse__side--r { top: calc(12vh + 22.2vw + 16px); bottom: auto; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; }
+  .fuse .fuse__lede { font-size: 13px; line-height: 1.5; }
+}
+@media (max-width: 860px) and (max-height: 720px) { /* shorter phones: tighter, so the subtext still clears the flower */
+  .fuse .fuse__side--l { top: 10vh; } .fuse .fuse__big { font-size: 6.4vw; }
+  .fuse .fuse__side--r { top: calc(10vh + 19.2vw + 12px); } .fuse .fuse__lede { font-size: 12px; line-height: 1.45; }
+}
