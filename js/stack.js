@@ -133,21 +133,23 @@
   };
   addEventListener("wheel", (e) => {
     if (filmOpen || document.querySelector(".resume-ov.is-on")) return; // an overlay is up: leave the page alone
+    if (window.__sect && window.__sect.busy()) return; // the page is gliding between sections: js/sections.js has the wheel
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     const dir = Math.sign(e.deltaY); if (!dir) return;
     const st = stretch(), near = innerHeight * 0.45, pos = (-st.r.top / st.span) * (NP - 1);
     const inside = st.r.top <= 2 && st.r.top >= -st.span - 2;
     const fromAbove = dir > 0 && st.r.top > 2 && st.r.top < near;
     const fromBelow = dir < 0 && st.r.top < -st.span - 2 && st.r.top > -st.span - near;
-    if (!inside && !fromAbove && !fromBelow) return;
+    if (!inside && !fromAbove && !fromBelow && !paging) return; // (mid-glide towards a card, the deck keeps the wheel wherever the page is)
     if (inside && !paging && ((dir < 0 && pos < 0.02) || (dir > 0 && pos > NP - 1.02))) return; // leaving: the page scrolls on
     e.preventDefault(); e.stopImmediatePropagation();
-    const now = performance.now(), gap = now - lastWheel; lastWheel = now;
-    if ((paging || quiet) && gap < 200) return; // the tail of the same flick
-    quiet = false;
+    if (!window.__flick(e)) return; // the tail of the same swipe (js/flick.js)
     const base = paging ? targetK : dir > 0 ? Math.floor(pos + 0.02) : Math.ceil(pos - 0.02);
-    const k = fromAbove ? 0 : fromBelow ? NP - 1 : Math.min(NP - 1, Math.max(0, base + dir));
-    if (paging && k === targetK) return;
+    const k = paging ? Math.min(NP - 1, Math.max(0, targetK + dir)) : fromAbove ? 0 : fromBelow ? NP - 1 : Math.min(NP - 1, Math.max(0, base + dir));
+    if (paging && k === targetK) { // a swipe past the end while the last card is still gliding in: leave the deck now, don't wait
+      if (window.__sect) { paging = false; clearTimeout(pageT); window.__sect.leave(stopY(targetK, st), dir); }
+      return;
+    }
     targetK = k; go(stopY(k, st));
   }, { capture: true, passive: false });
   // touch / keys / scrollbar: when the scroll settles inside the stretch, glide to the nearest card

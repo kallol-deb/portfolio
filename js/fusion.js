@@ -368,23 +368,26 @@ const main = async () => {
     if (holdY !== null) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX) || document.querySelector(".film-ov.is-on, .resume-ov.is-on")) return;
     const dir = Math.sign(e.deltaY); if (!dir) return;
+    if (window.__sect && window.__sect.busy()) return; // the page is gliding between sections: js/sections.js has the wheel
     const st = fspan(), p = st.p, near = 0.18;
     const inside = p >= P0 - 0.01 && p <= 1.002;                       // the paging stretch (pinned, after the touch)
     const fromAbove = dir > 0 && p > -0.005 && p < P0 - 0.01;          // anywhere in the approach: one flick plays it and lands on the bloom
     const upApproach = dir < 0 && p > 0.005 && p < P0 - 0.01;          // back up in the approach: to the hands apart
-    if (upApproach) { e.preventDefault(); e.stopImmediatePropagation(); const now = performance.now(), gap = now - fLast; fLast = now; if ((fPaging || fQuiet) && gap < 200) return; fQuiet = false; fGoP(0); return; }
+    if (upApproach) { e.preventDefault(); e.stopImmediatePropagation(); if (window.__flick(e)) fGoP(0); return; }
     const fromBelow = dir < 0 && p > 1.002 && p < 1 + near;            // coming back up into the section: the last card
-    if (!inside && !fromAbove && !fromBelow) return;
+    const mid = fPaging && fTarget >= 0 && p >= P0 - 0.01; // mid-glide towards a card (not during the hands' approach): the ring keeps the wheel
+    if (!inside && !fromAbove && !fromBelow && !mid) return;
     const pos = kOf(p);
-    if (inside && !fPaging && dir < 0 && pos < 0.02) { e.preventDefault(); e.stopImmediatePropagation(); const now = performance.now(), gap = now - fLast; fLast = now; if ((fPaging || fQuiet) && gap < 200) return; fQuiet = false; fGoP(0); return; } // first card, up: back to the hands apart
+    if (inside && !fPaging && dir < 0 && pos < 0.02) { e.preventDefault(); e.stopImmediatePropagation(); if (window.__flick(e)) fGoP(0); return; } // first card, up: back to the hands apart
     if (inside && !fPaging && dir > 0 && pos > NPj - 1.02) return; // last card, down: on down the page (js/sections.js)
     e.preventDefault(); e.stopImmediatePropagation();
-    const now = performance.now(), gap = now - fLast; fLast = now;
-    if ((fPaging || fQuiet) && gap < 200) return;                      // the tail of the same flick
-    fQuiet = false;
+    if (!window.__flick(e)) return;                                    // the tail of the same swipe (js/flick.js)
     const base = fPaging ? fTarget : dir > 0 ? Math.floor(pos + 0.02) : Math.ceil(pos - 0.02);
-    const k = fromAbove ? 0 : fromBelow ? NPj - 1 : Math.min(NPj - 1, Math.max(0, base + dir));
-    if (fPaging && k === fTarget) return;
+    const k = mid ? Math.min(NPj - 1, Math.max(0, fTarget + dir)) : fromAbove ? 0 : fromBelow ? NPj - 1 : Math.min(NPj - 1, Math.max(0, base + dir));
+    if (fPaging && k === fTarget) { // a swipe past the last card while it is still gliding in: move on now
+      if (dir > 0 && mid && window.__sect) { fPaging = false; clearTimeout(fT); window.__sect.leave(st.top + stopP(fTarget) * st.span, dir); }
+      return;
+    }
     fGo(k);
   }, { capture: true, passive: false });
   // touch / keys / scrollbar: when the scroll settles inside the stretch, glide to the nearest card

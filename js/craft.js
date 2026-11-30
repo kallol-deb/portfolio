@@ -58,17 +58,19 @@
   addEventListener("wheel", (e) => {
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX) || document.querySelector(".film-ov.is-on, .resume-ov.is-on")) return;
     const dir = Math.sign(e.deltaY); if (!dir) return;
+    if (window.__sect && window.__sect.busy()) return; // the page is gliding between sections: js/sections.js has the wheel
     const st = stretch(), pos = st.p * (N - 1);
     const inside = st.r.top <= 2 && st.r.top >= -st.span - 2;
     if (!inside) return;
     if (!paging && ((dir < 0 && pos < 0.02) || (dir > 0 && pos > N - 1.02))) return; // first line up / last line down: the page moves on
     e.preventDefault(); e.stopImmediatePropagation();
-    const now = performance.now(), gap = now - last; last = now;
-    if ((paging || quiet) && gap < 200) return; // the tail of the same flick
-    quiet = false;
+    if (!window.__flick(e)) return; // the tail of the same swipe (js/flick.js)
     const base = paging ? target : dir > 0 ? Math.floor(pos + 0.02) : Math.ceil(pos - 0.02);
     const k = Math.min(N - 1, Math.max(0, base + dir));
-    if (paging && k === target) return;
+    if (paging && k === target) { // a swipe past the end while the line is still gliding in: move on now
+      if (window.__sect) { paging = false; clearTimeout(t); window.__sect.leave(stopY(target, st), dir); }
+      return;
+    }
     go(k);
   }, { capture: true, passive: false });
   // touch / keys / scrollbar: settle on the nearest line

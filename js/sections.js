@@ -39,9 +39,9 @@
   // The hero is a tall stretch (the face breaks into dust as it scrolls). One flick down glides all the way to the
   // first work card; one flick up from that card glides back to the top. The dust plays out during the glide.
   const HGLIDE = 1.5;
-  let hPaging = false, hQuiet = false, hLast = 0, hT = 0;
+  let hPaging = false, hTarget = -1, hT = 0;
   const hGo = (y) => {
-    hPaging = true; hQuiet = true;
+    hPaging = true; hTarget = y;
     const L = window.__lenis, done = () => { hPaging = false; };
     if (L) L.scrollTo(y, { duration: HGLIDE, easing: (u) => 1 - Math.pow(1 - u, 3), lock: true, force: true, onComplete: done }); else scrollTo({ top: y, behavior: "smooth" });
     clearTimeout(hT); hT = setTimeout(done, HGLIDE * 1000 + 200);
@@ -53,10 +53,13 @@
     const y1 = Math.round(top(work)), y = scrollY;
     if (!hPaging && (y > y1 + 2 || (dir > 0 && y >= y1 - 2) || (dir < 0 && y <= 2))) return; // not ours: the deck, or the very top
     e.preventDefault(); e.stopImmediatePropagation();
-    const now = performance.now(), gap = now - hLast; hLast = now;
-    if ((hPaging || hQuiet) && gap < 200) return; // the tail of the same flick
-    hQuiet = false;
-    hGo(dir > 0 ? y1 : 0);
+    if (!window.__flick(e)) return; // the tail of the same swipe (js/flick.js)
+    const to = dir > 0 ? y1 : 0;
+    if (hPaging && to === hTarget) { // already on its way there: a second swipe down carries on to the next card
+      const W = window.__stackNav; if (dir > 0 && W && W.n > 1) { hPaging = false; clearTimeout(hT); W.go(1); }
+      return;
+    }
+    hGo(to);
   }, { capture: true, passive: false });
   // touch / keys / scrollbar: come to rest part-way through the hero → settle on the nearer end
   let hSettle = 0;
@@ -75,15 +78,30 @@
     const dir = Math.sign(e.deltaY); if (!dir) return;
     const S = stops(), y = paging && target !== null ? target : scrollY;
     if (pinned(scrollY, S) && !paging) return;
-    if (dir < 0 && y <= S[0] + 2) return;                  // above the last work card: the deck takes it from here
+    if (dir < 0 && y <= S[0] + 2 && !paging) return;       // above the last work card: the deck takes it from here
     e.preventDefault(); e.stopPropagation();
-    const now = performance.now(), gap = now - last; last = now;
-    if ((paging || quiet) && gap < 200) return;            // the tail of the same flick
-    quiet = false;
+    if (!window.__flick(e)) return;                        // the tail of the same swipe (js/flick.js)
+    // gliding to the edge of a section that pages itself: it lands there first (the next swipe is that section's)
+    if (paging && dir < 0 && (target === S[0] || target === S[3])) { // …going up into a deck: a second swipe carries on to the card before
+      const N = target === S[0] ? window.__stackNav : window.__fuseNav;
+      if (N && N.n > 1) { paging = false; clearTimeout(t); N.go(N.n - 2); }
+      return;
+    }
+    if (paging && ((dir > 0 && (target === S[2] || target === S[4])) || (dir < 0 && target === S[5]))) return;
     const next = dir > 0 ? S.find((s) => s > y + 2) : [...S].reverse().find((s) => s < y - 2);
     if (next === undefined || next === target && paging) return;
     go(next);
   }, { capture: true, passive: false });
+
+  // for the sections that page themselves: are we mid-glide, and "a swipe went past your end, at y: carry on from there"
+  window.__sect = {
+    busy: () => paging || hPaging,
+    leave: (y, dir) => {
+      if (dir < 0 && y <= top(work) + 2) { hGo(0); return; }
+      const S = stops(), next = dir > 0 ? S.find((s) => s > y + 2) : [...S].reverse().find((s) => s < y - 2);
+      if (next !== undefined) go(next);
+    },
+  };
 
   // touch / keys / scrollbar: when the scroll comes to rest between two stops, settle on the nearer one
   let settle = 0;
